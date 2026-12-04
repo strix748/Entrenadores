@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Тренажёр спряжения испанских глаголов — Presente de Indicativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta: Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --brass-wash: #f5ebd8;
+      --brass-border: #dfc99f;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe9e7;
+      --on-error-container: #8c1d18;
+      --error-border: #e5a9a4;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Noto Sans listed first for seamless Cyrillic + Spanish diacritics) */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Focused Tool + Cormorant step-up) */
+      --display-size: clamp(2.125rem, 1.5rem + 2.2vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero header */
+    .hero {
+      padding-top: var(--space-sm);
+    }
+    .hero-kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .kicker-muted {
+      color: var(--secondary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      line-height: 1.55;
+    }
+
+    /* Brass diamond divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch metric cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      margin-top: var(--space-xs);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .arch-caption.is-warn {
+      color: var(--primary);
+    }
+
+    /* Control bar: Mode switch + Category filters */
+    .control-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .control-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .person-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .filter-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .chip-btn.is-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .chip-btn.is-weak.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .chip-count {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Workspace Grid */
+    .trainer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-card--tinted {
+      background: var(--surface-container);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--brass-wash);
+      color: var(--secondary);
+      border: 1px solid var(--brass-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Trainer Card Interior */
+    .trainer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .queue-meta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .verb-prompt-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .verb-header-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .verb-infinitive {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .verb-translation {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .pronoun-pill-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pronoun-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .pronoun-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .context-sentence {
+      font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+      line-height: 1.5;
+    }
+    .sentence-blank {
+      display: inline-block;
+      min-width: 96px;
+      padding: 0 var(--space-sm);
+      border-bottom: 2px dashed var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+    }
+    .sentence-blank.is-correct {
+      border-bottom-style: solid;
+      border-bottom-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .sentence-blank.is-wrong {
+      border-bottom-style: solid;
+      border-bottom-color: var(--error);
+      color: var(--error);
+    }
+    .context-ru {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Input form row */
+    .answer-form {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      flex: 1 1 240px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .text-input.is-correct {
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .text-input.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    /* Diacritics bar */
+    .accent-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .accent-label {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .accent-key {
+      min-width: 40px;
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .accent-key:hover {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Instant Feedback Banner */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      display: none;
+      gap: var(--space-sm);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-visible { display: grid; }
+    .feedback-box.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .feedback-answer-diff {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .feedback-rule {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    /* Recent attempts strip */
+    .history-strip {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .history-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hist-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .hist-pill.ok {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .hist-pill.err {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+
+    /* Sidebar: Grammar Hints & Boot Schematic */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sidebar-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .hint-toggle-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .hint-body {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .hint-body strong { color: var(--on-surface); }
+
+    /* Boot diagram ("La Bota") */
+    .boot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .boot-cell {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.8125rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .boot-cell.in-boot {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .boot-cell.is-yo-special {
+      background: var(--brass-wash);
+      border-color: var(--brass-border);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .boot-pronoun {
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+    }
+    .boot-cell.in-boot .boot-pronoun {
+      color: var(--on-primary-container);
+    }
+
+    /* Flashcards Mode */
+    .cards-workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .flashcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .flashcard {
+      background: var(--background);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 360px;
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .flashcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .flashcard-front-center {
+      text-align: center;
+      padding: var(--space-lg) 0;
+    }
+    .flashcard-inf {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.05;
+    }
+    .flashcard-ru {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .flashcard-cue {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Conjugation table inside flipped card */
+    .conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .conj-table th {
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+    .conj-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .conj-stem-irr {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--featured-border);
+      text-underline-offset: 3px;
+    }
+    .conj-boot-mark {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .card-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Verb Browser Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .verb-mini-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .verb-mini-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+    .verb-mini-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .verb-mini-card.is-mastered {
+      border-left: 4px solid var(--tertiary);
+    }
+    .verb-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .verb-mini-inf {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .verb-mini-yo {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .verb-mini-ru {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Grammar Cheat-Sheet Section */
+    .rules-section {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .rule-tile {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .rule-tile h3 {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .rule-tile p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .rule-examples {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      padding-top: var(--space-xs);
+      border-top: var(--warm-hairline);
+      margin-top: var(--space-xs);
+    }
+    .rule-examples strong { color: var(--primary); }
+
+    /* Footer */
+    .footer-note {
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trainer-workspace { grid-template-columns: 1fr; }
+      .flashcard-stage { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-panel, .panel-card { padding: var(--space-md); }
+      .input-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-kicker-row">
+        <span class="kicker">Испанская грамматика · Presente de Indicativo</span>
+        <span class="kicker kicker-muted">30 ключевых глаголов · 5 групп</span>
+      </div>
+      <h1 class="title">Тренажёр <em>неправильных</em> и отклоняющихся глаголов</h1>
+      <p class="subtitle">
+        Отработайте спряжение глаголов с чередованием гласных в корне (<strong>e→ie</strong>, <strong>o→ue</strong>, <strong>e→i</strong>), особые формы 1-го лица (<strong>yo</strong>) и полные исключения с мгновенной проверкой и грамматическими подсказками.
+      </p>
+      <div class="ornament-rule" aria-hidden="true">◆ Практикум спряжения ◆</div>
+    </header>
+
+    <!-- Key Metrics (Riad Arch Cards) -->
+    <section class="metrics-grid" aria-label="Статистика прогресса">
+      <div class="arch-card is-featured">
+        <div class="arch-label">Точность</div>
+        <div class="arch-value" id="stat-accuracy">0%</div>
+        <div class="arch-caption" id="stat-correct-sub">0 верных ответов</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">Серия подряд</div>
+        <div class="arch-value" id="stat-streak">0</div>
+        <div class="arch-caption" id="stat-best-streak">Рекорд: 0</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">Освоено карточек</div>
+        <div class="arch-value" id="stat-mastered">0 / 30</div>
+        <div class="arch-caption">Отмечаются в карточках и тесте</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">Ошибки в работе</div>
+        <div class="arch-value" id="stat-wrong">0</div>
+        <div class="arch-caption is-warn" id="stat-weak-count">Сложных глаголов: 0</div>
+      </div>
+    </section>
+
+    <!-- Control Bar -->
+    <section class="control-panel" aria-label="Настройки режима и фильтры глаголов">
+      <div class="control-top-row">
+        <div class="mode-switch" role="tablist" aria-label="Режим работы">
+          <button type="button" class="mode-btn is-active" id="tab-practice" role="tab" aria-selected="true" onclick="setMode('practice')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Практика ввода
+          </button>
+          <button type="button" class="mode-btn" id="tab-cards" role="tab" aria-selected="false" onclick="setMode('cards')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+            Карточки глаголов
+          </button>
+        </div>
+
+        <div class="person-filter-wrap" id="person-filter-wrap">
+          <span class="filter-heading">Лицо:</span>
+          <div class="filter-chips">
+            <button type="button" class="chip-btn is-active" data-person="all" onclick="setPersonFilter('all')">Все 6 лиц</button>
+            <button type="button" class="chip-btn" data-person="yo" onclick="setPersonFilter('yo')">Только yo</button>
+            <button type="button" class="chip-btn" data-person="no_vosotros" onclick="setPersonFilter('no_vosotros')">Без vosotros</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-heading" style="margin-bottom: var(--space-xs);">Группа глаголов:</div>
+        <div class="filter-chips" id="category-filters">
+          <button type="button" class="chip-btn is-active" data-cat="all" onclick="setCategory('all')">Все <span class="chip-count">(30)</span></button>
+          <button type="button" class="chip-btn" data-cat="e_ie" onclick="setCategory('e_ie')">e → ie <span class="chip-count">(5)</span></button>
+          <button type="button" class="chip-btn" data-cat="o_ue" onclick="setCategory('o_ue')">o → ue <span class="chip-count">(6)</span></button>
+          <button type="button" class="chip-btn" data-cat="e_i" onclick="setCategory('e_i')">e → i <span class="chip-count">(4)</span></button>
+          <button type="button" class="chip-btn" data-cat="yo_special" onclick="setCategory('yo_special')">Особое 1-е лицо (yo) <span class="chip-count">(10)</span></button>
+          <button type="button" class="chip-btn" data-cat="irregular" onclick="setCategory('irregular')">Полностью неправильные <span class="chip-count">(5)</span></button>
+          <button type="button" class="chip-btn is-weak" data-cat="weak" id="btn-cat-weak" onclick="setCategory('weak')">Повторить ошибки <span class="chip-count" id="weak-chip-count">(0)</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 1: PRACTICE INPUT TRAINER -->
+    <section id="workspace-practice" class="trainer-workspace" aria-label="Тренажёр ввода форм">
+      <div class="panel-card">
+        <div class="trainer-top">
+          <span class="badge-emerald" id="p-group-badge">E → IE · ЧЕРЕДОВАНИЕ</span>
+          <span class="queue-meta" id="p-queue-info">Задание 1 · Выбор из 30 глаголов</span>
+        </div>
+
+        <div class="verb-prompt-box">
+          <div class="verb-header-line">
+            <h2 class="verb-infinitive" id="p-infinitive">querer</h2>
+            <span class="verb-translation" id="p-ru">хотеть, любить</span>
+          </div>
+
+          <div class="pronoun-pill-row">
+            <span class="pronoun-tag" id="p-pronoun">yo</span>
+            <span class="pronoun-hint" id="p-pronoun-ru">1-е лицо ед. ч. (я)</span>
+          </div>
+
+          <p class="context-sentence" id="p-sentence">
+            Yo <span class="sentence-blank" id="p-blank">_____</span> aprender español este año.
+          </p>
+          <p class="context-ru" id="p-sentence-ru">Я хочу выучить испанский язык в этом году.</p>
+        </div>
+
+        <form class="answer-form" onsubmit="handleCheckSubmit(event)">
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="answer-input">Введите форму глагола в Presente de Indicativo:</label>
+              <input
+                type="text"
+                id="answer-input"
+                class="text-input"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Например: quiero"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-check">Проверить</button>
+            <button type="button" class="btn btn-secondary" id="btn-next" onclick="nextQuestion()">Следующий →</button>
+          </div>
+
+          <div class="accent-bar" aria-label="Быстрая вставка испанских букв">
+            <span class="accent-label">Спецсимволы:</span>
+            <button type="button" class="accent-key" onclick="insertAccent('á')">á</button>
+            <button type="button" class="accent-key" onclick="insertAccent('é')">é</button>
+            <button type="button" class="accent-key" onclick="insertAccent('í')">í</button>
+            <button type="button" class="accent-key" onclick="insertAccent('ó')">ó</button>
+            <button type="button" class="accent-key" onclick="insertAccent('ú')">ú</button>
+            <button type="button" class="accent-key" onclick="insertAccent('ñ')">ñ</button>
+            <button type="button" class="btn btn-secondary" style="min-height:38px; padding: 0 var(--space-md); margin-left: auto;" onclick="revealAnswer()">Показать ответ</button>
+          </div>
+        </form>
+
+        <!-- Instant Feedback -->
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite">
+          <div class="feedback-head">
+            <span id="fb-title">Верно!</span>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0 var(--space-md); font-size: 0.8125rem;" onclick="openCurrentInCards()">Открыть карточку глагола</button>
+          </div>
+          <div class="feedback-answer-diff" id="fb-diff"></div>
+          <div class="feedback-rule" id="fb-rule"></div>
+        </div>
+
+        <!-- Recent History & Reset -->
+        <div class="history-strip">
+          <div class="history-pills" id="history-pills">
+            <span style="font-size:0.8125rem; color: var(--on-surface-variant);">Здесь появятся ваши последние ответы</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-stats" style="min-height: 38px; padding: 0 var(--space-md); font-size: 0.8125rem;" onclick="resetProgress(this)">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <!-- Sidebar: Contextual Grammar Hints -->
+      <aside class="sidebar-stack" aria-label="Грамматическая подсказка">
+        <div class="panel-card panel-card--tinted">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="badge-brass" id="side-rule-badge">ПРАВИЛО ГРУППЫ</span>
+            <button type="button" class="btn btn-secondary" id="btn-toggle-hint" style="min-height: 36px; padding: 0 var(--space-md); font-size: 0.8125rem;" onclick="toggleSidebarHint()">Скрыть подсказку</button>
+          </div>
+          <h3 class="sidebar-title" id="side-rule-title">Чередование e → ie</h3>
+          <div id="side-hint-content">
+            <div class="hint-toggle-box">
+              <div class="hint-body" id="side-rule-text"></div>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <div class="filter-heading" id="side-matrix-label">Схема «сапожка» (La bota)</div>
+              <div class="boot-grid" id="side-boot-grid"></div>
+              <p style="font-size:0.8125rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0 0;" id="side-boot-caption">
+                Формы внутри рамки меняют гласную корня; <strong>nosotros</strong> и <strong>vosotros</strong> сохраняют основу инфинитива.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- WORKSPACE 2: FLASHCARDS & CONJUGATION MATRIX -->
+    <section id="workspace-cards" class="cards-workspace hidden" aria-label="Карточки и справочник глаголов">
+      <div class="flashcard-stage">
+        <div>
+          <div class="flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Нажмите, чтобы перевернуть карточку" onclick="flipCard()" onkeydown="handleCardKey(event)">
+            <div class="flashcard-top">
+              <span class="badge-emerald" id="fc-badge">E → IE</span>
+              <span class="queue-meta" id="fc-index">Карточка 1 из 30</span>
+            </div>
+
+            <div id="fc-front" class="flashcard-front-center">
+              <h2 class="flashcard-inf" id="fc-infinitive">querer</h2>
+              <p class="flashcard-ru" id="fc-ru">хотеть, любить</p>
+              <p class="flashcard-cue">Нажмите на карточку (или клавишу Пробел), чтобы увидеть полное спряжение и правило</p>
+            </div>
+
+            <div id="fc-back" class="hidden">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <strong style="font-family:var(--font-headline); font-size:1.75rem;" id="fc-back-inf">querer</strong>
+                <span style="color:var(--on-surface-variant); font-weight:600;" id="fc-back-ru">хотеть, любить</span>
+              </div>
+              <table class="conj-table" aria-label="Таблица спряжения">
+                <thead>
+                  <tr>
+                    <th>Лицо</th>
+                    <th>Форма</th>
+                    <th>Схема</th>
+                  </tr>
+                </thead>
+                <tbody id="fc-table-body"></tbody>
+              </table>
+              <p style="margin: var(--space-sm) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="fc-back-example"></p>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); border-top: var(--warm-hairline); padding-top: var(--space-sm);">
+              <span class="badge-brass" id="fc-status-pill">В изучении</span>
+              <span style="font-size:0.8125rem; color:var(--on-surface-variant);" id="fc-flip-hint">Лицевая сторона · Нажмите для ответа</span>
+            </div>
+          </div>
+
+          <div class="card-nav-row">
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" onclick="prevCard()">← Назад</button>
+              <button type="button" class="btn btn-secondary" onclick="flipCard()">Перевернуть</button>
+              <button type="button" class="btn btn-secondary" onclick="nextCard()">Вперёд →</button>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-emerald" id="btn-toggle-mastered" onclick="toggleCardMastered()">Отметить как освоенный</button>
+              <button type="button" class="btn btn-primary" onclick="practiceThisVerb()">Тренировать глагол</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule Card for Selected Verb -->
+        <div class="panel-card panel-card--tinted" style="display:grid; gap:var(--space-md); align-content:start;">
+          <div>
+            <span class="badge-brass">ГРАММАТИЧЕСКАЯ ЗАМЕТКА</span>
+            <h3 class="sidebar-title" style="margin-top:var(--space-sm);" id="fc-rule-title">Чередование e → ie</h3>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.9375rem; line-height:1.55;" id="fc-rule-detail"></p>
+          </div>
+          <div class="hint-toggle-box">
+            <div class="filter-heading" style="margin-bottom:var(--space-xs);">Особый ориентир</div>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface);" id="fc-memory-tip"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 30-verb browser -->
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="sidebar-title" style="margin:0;">Все глаголы выбранной группы</h3>
+          <span class="queue-meta" id="grid-count-label">Показано: 30 глаголов</span>
+        </div>
+        <div class="card-grid" id="verb-browser-grid"></div>
+      </div>
+    </section>
+
+    <!-- Grammar Reference Summary -->
+    <section class="rules-section" aria-label="Справочник правил Presente de Indicativo">
+      <div class="hero-kicker-row" style="margin-bottom:0;">
+        <span class="kicker">Шпаргалка по правилам</span>
+        <span class="kicker kicker-muted">5 типов отклонений</span>
+      </div>
+      <h2 class="sidebar-title" style="margin-top: var(--space-xs);">Как устроены неправильные глаголы в настоящем времени</h2>
+      <div class="rules-grid">
+        <article class="rule-tile">
+          <span class="badge-emerald" style="justify-self:start;">e → ie</span>
+          <h3>Чередование e → ie</h3>
+          <p>Ударная гласная <strong>e</strong> в корне распадается на дифтонг <strong>ie</strong> во всех формах «сапожка» (yo, tú, él, ellos), но не в nosotros/vosotros.</p>
+          <div class="rule-examples"><strong>querer</strong> (quiero), <strong>pensar</strong> (pienso), <strong>cerrar</strong> (cierro), <strong>empezar</strong> (empiezo), <strong>entender</strong> (entiendo).</div>
+        </article>
+
+        <article class="rule-tile">
+          <span class="badge-emerald" style="justify-self:start;">o → ue</span>
+          <h3>Чередование o → ue</h3>
+          <p>Ударная <strong>o</strong> в корне переходит в <strong>ue</strong> в формах yo, tú, él и ellos. В nosotros и vosotros основа остаётся с «o».</p>
+          <div class="rule-examples"><strong>poder</strong> (puedo), <strong>encontrar</strong> (encuentro), <strong>recordar</strong> (recuerdo), <strong>contar</strong> (cuento), <strong>dormir</strong> (duermo), <strong>volver</strong> (vuelvo).</div>
+        </article>
+
+        <article class="rule-tile">
+          <span class="badge-emerald" style="justify-self:start;">e → i</span>
+          <h3>Чередование e → i</h3>
+          <p>Характерно только для глаголов III спряжения (<strong>-ir</strong>). Встречается в формах «сапожка». У <em>seguir</em> в 1-м лице также уходит «u»: <em>sigo</em>.</p>
+          <div class="rule-examples"><strong>pedir</strong> (pido), <strong>seguir</strong> (sigo), <strong>servir</strong> (sirvo), <strong>repetir</strong> (repito).</div>
+        </article>
+
+        <article class="rule-tile">
+          <span class="badge-brass" style="justify-self:start;">1-е лицо (yo)</span>
+          <h3>Особая форма только для yo</h3>
+          <p>Глаголы на <strong>-go</strong>, короткие исключения (<em>veo, doy, sé</em>) и группа <strong>гласная + -cer/-cir → -zco</strong> меняются только в 1-м лице ед. ч.</p>
+          <div class="rule-examples"><strong>hago, pongo, salgo, traigo, veo, doy, sé</strong>; а также <strong>conozco, conduzco, traduzco</strong>.</div>
+        </article>
+
+        <article class="rule-tile">
+          <span class="badge-brass" style="justify-self:start;">Исключения</span>
+          <h3>Полностью неправильные и гибриды</h3>
+          <p><strong>ser, estar, ir</strong> имеют собственные основы. <strong>tener</strong> и <strong>venir</strong> сочетают окончание <em>-go</em> в <em>yo</em> и чередование <em>e→ie</em> в <em>tú, él, ellos</em>.</p>
+          <div class="rule-examples"><strong>ser</strong> (soy, eres…), <strong>estar</strong> (estoy, estás…), <strong>ir</strong> (voy, vas…), <strong>tener</strong> (tengo, tienes…), <strong>venir</strong> (vengo, vienes…).</div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Источники материалов: учебные пособия и справочники по грамматике испанского языка (Anecole, Edespa) и нормы RAE.</span>
+      <span>Подсказка: нажимайте Enter в поле ответа для быстрой проверки и перехода дальше.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PRONOUNS = [
+      { key: `yo`, label: `yo`, ru: `1-е лицо ед. ч. (я)`, inBoot: true },
+      { key: `tu`, label: `tú`, ru: `2-е лицо ед. ч. (ты)`, inBoot: true },
+      { key: `el`, label: `él / ella / usted`, ru: `3-е лицо ед. ч. (он / она / Вы)`, inBoot: true },
+      { key: `nosotros`, label: `nosotros / as`, ru: `1-е лицо мн. ч. (мы)`, inBoot: false },
+      { key: `vosotros`, label: `vosotros / as`, ru: `2-е лицо мн. ч. (вы)`, inBoot: false },
+      { key: `ellos`, label: `ellos / ellas / ustedes`, ru: `3-е лицо мн. ч. (они / Вы мн.)`, inBoot: true }
+    ];
+
+    const GROUP_META = {
+      e_ie: {
+        badge: `E → IE · ЧЕРЕДОВАНИЕ`,
+        title: `Чередование e → ie («сапожок»)`,
+        summary: `Под ударением корневая «e» переходит в дифтонг «ie» в формах yo, tú, él/ella/usted и ellos/ellas/ustedes. В формах nosotros и vosotros ударение падает на окончание, поэтому корень не меняется.`
+      },
+      o_ue: {
+        badge: `O → UE · ЧЕРЕДОВАНИЕ`,
+        title: `Чередование o → ue («сапожок»)`,
+        summary: `Под ударением корневая «o» переходит в «ue» во всех лицах единственного числа и в 3-м лице множественного числа. Формы nosotros и vosotros сохраняют исходную гласную «o».`
+      },
+      e_i: {
+        badge: `E → I · ЧЕРЕДОВАНИЕ`,
+        title: `Чередование e → i (глаголы на -ir)`,
+        summary: `Корневая «e» сужается до «i» в формах yo, tú, él/ella/usted и ellos/ellas/ustedes. В формах nosotros и vosotros корень остаётся неизменным (-imos, -ís).`
+      },
+      yo_special: {
+        badge: `ОСОБОЕ 1-Е ЛИЦО (YO)`,
+        title: `Отклонение только в форме yo`,
+        summary: `Только форма 1-го лица единственного числа (yo) образуется нестандартно: добавляется -go, -zco (после гласной перед -cer/-cir) или особая форма. Все остальные 5 лиц спрягаются по стандартной модели.`
+      },
+      irregular: {
+        badge: `ПОЛНОЕ ИСКЛЮЧЕНИЕ`,
+        title: `Базовые неправильные глаголы`,
+        summary: `Высокочастотные глаголы индивидуального спряжения: ser, estar, ir полностью меняют основы, а tener и venir сочетают -go в yo с чередованием e→ie в формах tú, él, ellos.`
+      }
+    };
+
+    const VERBS = [
+      // e -> ie (5)
+      {
+        inf: `querer`,
+        ru: `хотеть, любить`,
+        group: `e_ie`,
+        forms: [`quiero`, `quieres`, `quiere`, `queremos`, `queréis`, `quieren`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Обратите внимание: в глаголе «querer» меняется первая (ударная) «e» в корне: qu-ie-ro. Формы nosotros (queremos) и vosotros (queréis) без чередования.`,
+        examples: [
+          [`Yo ___ aprender español este año.`, `Я хочу выучить испанский в этом году.`],
+          [`¿Tú ___ un café con leche?`, `Ты хочешь кофе с молоком?`],
+          [`Ella ___ viajar a Madrid en otoño.`, `Она хочет поехать в Мадрид осенью.`],
+          [`Nosotros ___ cenar juntos hoy.`, `Мы хотим поужинать сегодня вместе.`],
+          [`¿Vosotros ___ ir al cine esta tarde?`, `Вы хотите пойти в кино этим вечером?`],
+          [`Ellos ___ comprar una casa nueva.`, `Они хотят купить новый дом.`]
+        ]
+      },
+      {
+        inf: `pensar`,
+        ru: `думать, планировать`,
+        group: `e_ie`,
+        forms: [`pienso`, `piensas`, `piensa`, `pensamos`, `pensáis`, `piensan`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Глагол 1-го спряжения (-ar): «e» переходит в «ie» в формах сапожка. В конструкции pensar + инфинитив означает «планировать что-то сделать».`,
+        examples: [
+          [`Yo siempre ___ antes de hablar.`, `Я всегда думаю, прежде чем говорить.`],
+          [`¿En qué ___ tú ahora mismo?`, `О чём ты сейчас думаешь?`],
+          [`Él ___ que la película es excelente.`, `Он считает, что фильм отличный.`],
+          [`Nosotros ___ salir temprano mañana.`, `Мы планируем выйти завтра пораньше.`],
+          [`¿Vosotros ___ lo mismo que yo?`, `Вы думаете так же, как и я?`],
+          [`Ustedes ___ demasiado en el trabajo.`, `Вы слишком много думаете о работе.`]
+        ]
+      },
+      {
+        inf: `cerrar`,
+        ru: `закрывать`,
+        group: `e_ie`,
+        forms: [`cierro`, `cierras`, `cierra`, `cerramos`, `cerráis`, `cierran`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Корневая «e» переходит в «ie» (c-ie-rro). Двойная «rr» сохраняется во всех 6 формах.`,
+        examples: [
+          [`Yo ___ la puerta cuando salgo.`, `Я закрываю дверь, когда выхожу.`],
+          [`¿Por qué ___ tú la ventana?`, `Почему ты закрываешь окно?`],
+          [`La tienda ___ a las nueve de la noche.`, `Магазин закрывается в девять вечера.`],
+          [`Nosotros ___ los libros después de la clase.`, `Мы закрываем книги после урока.`],
+          [`¿A qué hora ___ vosotros la oficina?`, `В котором часу вы закрываете офис?`],
+          [`Ellos ___ el restaurante los lunes.`, `Они закрывают ресторан по понедельникам.`]
+        ]
+      },
+      {
+        inf: `empezar`,
+        ru: `начинать`,
+        group: `e_ie`,
+        forms: [`empiezo`, `empiezas`, `empieza`, `empezamos`, `empezáis`, `empiezan`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Чередуется вторая «e» (emp-ie-zo), а не первая! Буква «z» в Presente de Indicativo сохраняется перед -o, -a, -e.`,
+        examples: [
+          [`Yo ___ a trabajar a las nueve.`, `Я начинаю работать в девять.`],
+          [`¿Cuándo ___ tú el curso nuevo?`, `Когда ты начинаешь новый курс?`],
+          [`La película ___ en diez minutos.`, `Фильм начинается через десять минут.`],
+          [`Nosotros ___ el proyecto esta semana.`, `Мы начинаем проект на этой неделе.`],
+          [`¿Vosotros ___ a estudiar ahora?`, `Вы начинаете учиться сейчас?`],
+          [`Las clases ___ en septiembre.`, `Занятия начинаются в сентябре.`]
+        ]
+      },
+      {
+        inf: `entender`,
+        ru: `понимать`,
+        group: `e_ie`,
+        forms: [`entiendo`, `entiendes`, `entiende`, `entendemos`, `entendéis`, `entienden`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Чередуется вторая «e» корня: ent-ie-ndo (не *ientendo). В форме vosotros не забудьте знак ударения: entendéis.`,
+        examples: [
+          [`Yo ___ perfectamente la pregunta.`, `Я прекрасно понимаю вопрос.`],
+          [`¿Tú ___ este texto sin diccionario?`, `Ты понимаешь этот текст без словаря?`],
+          [`Ella no ___ por qué estás enojado.`, `Она не понимает, почему ты сердишься.`],
+          [`Nosotros ___ las reglas del juego.`, `Мы понимаем правила игры.`],
+          [`¿Vosotros ___ al profesor cuando habla rápido?`, `Вы понимаете преподавателя, когда он говорит быстро?`],
+          [`Ellos ___ español, pero hablan poco.`, `Они понимают по-испански, но говорят мало.`]
+        ]
+      },
+
+      // o -> ue (6)
+      {
+        inf: `poder`,
+        ru: `мочь, уметь`,
+        group: `o_ue`,
+        forms: [`puedo`, `puedes`, `puede`, `podemos`, `podéis`, `pueden`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Базовый модальный глагол: ударная «o» меняется на «ue» (p-ue-do). В nosotros/vosotros остаётся «o»: podemos, podéis.`,
+        examples: [
+          [`Yo no ___ abrir esta botella.`, `Я не могу открыть эту бутылку.`],
+          [`¿Tú ___ ayudarme con la maleta?`, `Ты можешь помочь мне с чемоданом?`],
+          [`Él ___ tocar la guitarra muy bien.`, `Он умеет очень хорошо играть на гитаре.`],
+          [`Nosotros ___ vernos mañana por la tarde.`, `Мы можем увидеться завтра вечером.`],
+          [`¿Vosotros ___ venir a la fiesta?`, `Вы можете прийти на праздник?`],
+          [`Ellos no ___ dormir por el ruido.`, `Они не могут спать из-за шума.`]
+        ]
+      },
+      {
+        inf: `encontrar`,
+        ru: `находить, встречать`,
+        group: `o_ue`,
+        forms: [`encuentro`, `encuentras`, `encuentra`, `encontramos`, `encontráis`, `encuentran`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Глагол 1-го спряжения: enc-ue-ntro. В форме vosotros ударение падает на «á»: encontráis.`,
+        examples: [
+          [`Yo no ___ mis llaves por ningún lado.`, `Я нигде не могу найти свои ключи.`],
+          [`¿Siempre ___ tú aparcamiento rápido?`, `Ты всегда быстро находишь парковку?`],
+          [`Ella ___ soluciones muy creativas.`, `Она находит очень креативные решения.`],
+          [`Nosotros ___ el restaurante fácilmente.`, `Мы легко находим ресторан.`],
+          [`¿Dónde ___ vosotros productos frescos?`, `Где вы находите свежие продукты?`],
+          [`Ellos ___ muchas palabras nuevas en el libro.`, `Они находят в книге много новых слов.`]
+        ]
+      },
+      {
+        inf: `recordar`,
+        ru: `помнить, вспоминать`,
+        group: `o_ue`,
+        forms: [`recuerdo`, `recuerdas`, `recuerda`, `recordamos`, `recordáis`, `recuerdan`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Не путайте с возвратным acordarse de! Глагол recordar используется без предлога de: Yo recuerdo tu nombre.`,
+        examples: [
+          [`Yo ___ perfectamente aquel verano.`, `Я прекрасно помню то лето.`],
+          [`¿Tú ___ su número de teléfono?`, `Ты помнишь его номер телефона?`],
+          [`Mi abuelo ___ todas las historias antiguas.`, `Мой дедушка помнит все старые истории.`],
+          [`Nosotros ___ ese viaje con alegría.`, `Мы вспоминаем ту поездку с радостью.`],
+          [`¿Vosotros ___ dónde dejamos el coche?`, `Вы помните, где мы оставили машину?`],
+          [`Ellos no ___ la dirección exacta.`, `Они не помнят точный адрес.`]
+        ]
+      },
+      {
+        inf: `contar`,
+        ru: `считать, рассказывать`,
+        group: `o_ue`,
+        forms: [`cuento`, `cuentas`, `cuenta`, `contamos`, `contáis`, `cuentan`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Омонимичные значения: «считать числа» и «рассказывать историю». Одинаково меняет «o» на «ue» в формах сапожка.`,
+        examples: [
+          [`Yo te ___ un secreto importante.`, `Я рассказываю тебе важный секрет.`],
+          [`¿Por qué no me ___ tú lo que pasó?`, `Почему ты не рассказываешь мне, что случилось?`],
+          [`El guía ___ la historia de la plaza.`, `Гид рассказывает историю площади.`],
+          [`Nosotros ___ los días hasta las vacaciones.`, `Мы считаем дни до отпуска.`],
+          [`¿Vosotros ___ con nuestro apoyo?`, `Вы рассчитываете на нашу поддержку?`],
+          [`Ellos siempre ___ chistes divertidos.`, `Они всегда рассказывают смешные шутки.`]
+        ]
+      },
+      {
+        inf: `dormir`,
+        ru: `спать`,
+        group: `o_ue`,
+        forms: [`duermo`, `duermes`, `duerme`, `dormimos`, `dormís`, `duermen`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Глагол на -ir: в «сапожке» o→ue, а окончания -o, -es, -e, -imos, -ís, -en. Обратите внимание на ударение в vosotros: dormís.`,
+        examples: [
+          [`Yo ___ ocho horas cada noche.`, `Я сплю по восемь часов каждую ночь.`],
+          [`¿Tú ___ bien en el tren?`, `Ты хорошо спишь в поезде?`],
+          [`El gato ___ en el sofá todo el día.`, `Кот спит на диване весь день.`],
+          [`Nosotros ___ poco durante los exámenes.`, `Мы мало спим во время экзаменов.`],
+          [`¿Vosotros ___ la siesta en verano?`, `Вы спите сиесту летом?`],
+          [`Los niños ya ___ profundamente.`, `Дети уже крепко спят.`]
+        ]
+      },
+      {
+        inf: `volver`,
+        ru: `возвращаться`,
+        group: `o_ue`,
+        forms: [`vuelvo`, `vuelves`, `vuelve`, `volvemos`, `volvéis`, `vuelven`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `В Presente меняется «o» на «ue» (v-ue-lvo). Конструкция volver a + инфинитив означает «снова сделать что-либо».`,
+        examples: [
+          [`Yo ___ a casa después del trabajo.`, `Я возвращаюсь домой после работы.`],
+          [`¿Cuándo ___ tú de Barcelona?`, `Когда ты возвращаешься из Барселоны?`],
+          [`El tren ___ a la estación central.`, `Поезд возвращается на центральный вокзал.`],
+          [`Nosotros ___ al mismo hotel cada año.`, `Мы возвращаемся в один и тот же отель каждый год.`],
+          [`¿A qué hora ___ vosotros del gimnasio?`, `В котором часу вы возвращаетесь из спортзала?`],
+          [`Ellos ___ en avión el domingo.`, `Они возвращаются на самолёте в воскресенье.`]
+        ]
+      },
+
+      // e -> i (4)
+      {
+        inf: `pedir`,
+        ru: `просить, заказывать`,
+        group: `e_i`,
+        forms: [`pido`, `pides`, `pide`, `pedimos`, `pedís`, `piden`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Классический глагол типа e→i: используется и для просьб, и для заказа еды в ресторане. В vosotros обязательно ударение: pedís.`,
+        examples: [
+          [`Yo siempre ___ paella en este restaurante.`, `Я всегда заказываю паэлью в этом ресторане.`],
+          [`¿Qué ___ tú de postre?`, `Что ты заказываешь на десерт?`],
+          [`Ella ___ ayuda a su compañero.`, `Она просит помощи у своего коллеги.`],
+          [`Nosotros ___ la cuenta al camarero.`, `Мы просим счёт у официанта.`],
+          [`¿Por qué ___ vosotros otro café?`, `Почему вы заказываете ещё один кофе?`],
+          [`Los clientes ___ agua sin gas.`, `Гости заказывают воду без газа.`]
+        ]
+      },
+      {
+        inf: `seguir`,
+        ru: `продолжать, следовать`,
+        group: `e_i`,
+        forms: [`sigo`, `sigues`, `sigue`, `seguimos`, `seguís`, `siguen`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Двойная особенность! Во-первых, e→i в сапожке; во-вторых, в форме yo буква «u» исчезает перед «o», чтобы сохранить твёрдый звук [g]: sigo (не *siguo).`,
+        examples: [
+          [`Yo ___ practicando español cada día.`, `Я продолжаю практиковать испанский каждый день.`],
+          [`¿Tú ___ las instrucciones del mapa?`, `Ты следуешь инструкциям на карте?`],
+          [`El curso ___ hasta el próximo mes.`, `Курс продолжается до следующего месяца.`],
+          [`Nosotros ___ por esta calle recta.`, `Мы идём дальше по этой прямой улице.`],
+          [`¿Vosotros ___ viviendo en Valencia?`, `Вы всё ещё живёте в Валенсии?`],
+          [`Ellos ___ el partido por televisión.`, `Они следят за матчем по телевизору.`]
+        ]
+      },
+      {
+        inf: `servir`,
+        ru: `служить, подавать (на стол), годиться`,
+        group: `e_i`,
+        forms: [`sirvo`, `sirves`, `sirve`, `servimos`, `servís`, `sirven`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Глагол 3-го спряжения (-ir): «e» переходит в «i» (s-i-rvo). Часто встречается в выражении «¿Para qué sirve esto?» (Для чего это нужно?).`,
+        examples: [
+          [`Yo ___ la cena a las ocho.`, `Я подаю ужин в восемь.`],
+          [`¿Para qué ___ tú esa herramienta?`, `Для чего ты используешь этот инструмент?`],
+          [`Este diccionario ___ mucho para estudiar.`, `Этот словарь очень помогает в учёбе.`],
+          [`Nosotros ___ té verde con menta.`, `Мы подаём зелёный чай с мятой.`],
+          [`¿A qué hora ___ vosotros el desayuno?`, `В котором часу вы подаёте завтрак?`],
+          [`En este bar ___ tapas deliciosas.`, `В этом баре подают вкусные тапас.`]
+        ]
+      },
+      {
+        inf: `repetir`,
+        ru: `повторять`,
+        group: `e_i`,
+        forms: [`repito`, `repites`, `repite`, `repetimos`, `repetís`, `repiten`],
+        bootMask: [1, 1, 1, 0, 0, 1],
+        tip: `Меняется вторая «e» в корне (под ударением): rep-i-to. Первая «e» никогда не меняется.`,
+        examples: [
+          [`Yo ___ las palabras nuevas en voz alta.`, `Я повторяю новые слова вслух.`],
+          [`¿Puedes hablar más despacio? ¿Lo ___ tú?`, `Можешь говорить медленнее? Повторишь это?`],
+          [`El profesor ___ la explicación dos veces.`, `Преподаватель повторяет объяснение дважды.`],
+          [`Nosotros ___ los verbos antes del examen.`, `Мы повторяем глаголы перед экзаменом.`],
+          [`¿Vosotros ___ el mismo ejercicio?`, `Вы повторяете то же упражнение?`],
+          [`Los estudiantes ___ la frase en coro.`, `Студенты повторяют фразу хором.`]
+        ]
+      },
+
+      // yo_special (10)
+      {
+        inf: `hacer`,
+        ru: `делать`,
+        group: `yo_special`,
+        forms: [`hago`, `haces`, `hace`, `hacemos`, `hacéis`, `hacen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Отклонение только в форме yo: hago (-go вместо -co). Остальные формы совершенно правильные для глагола на -er.`,
+        examples: [
+          [`Yo ___ los deberes por la tarde.`, `Я делаю домашнее задание вечером.`],
+          [`¿Qué ___ tú este fin de semana?`, `Что ты делаешь на этих выходных?`],
+          [`Hoy ___ mucho calor en la ciudad.`, `Сегодня в городе очень жарко.`],
+          [`Nosotros ___ deporte tres veces a la semana.`, `Мы занимаемся спортом три раза в неделю.`],
+          [`¿Vosotros ___ la comida en casa?`, `Вы готовите еду дома?`],
+          [`Ellos ___ un viaje por Andalucía.`, `Они совершают путешествие по Андалусии.`]
+        ]
+      },
+      {
+        inf: `poner`,
+        ru: `класть, ставить, включать`,
+        group: `yo_special`,
+        forms: [`pongo`, `pones`, `pone`, `ponemos`, `ponéis`, `ponen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Глагол группы -go в 1-м лице: yo pongo. Во всех остальных лицах — регулярное спряжение на -er.`,
+        examples: [
+          [`Yo ___ los libros encima de la mesa.`, `Я кладу книги на стол.`],
+          [`¿Dónde ___ tú el paraguas?`, `Куда ты ставишь зонт?`],
+          [`Ella siempre ___ música tranquila.`, `Она всегда включает спокойную музыку.`],
+          [`Nosotros ___ la mesa para cenar.`, `Мы накрываем на стол к ужину.`],
+          [`¿Por qué ___ vosotros esa cara?`, `Почему вы делаете такое лицо?`],
+          [`Ellos ___ mucha atención en clase.`, `Они очень внимательно слушают на уроке.`]
+        ]
+      },
+      {
+        inf: `salir`,
+        ru: `выходить, уезжать`,
+        group: `yo_special`,
+        forms: [`salgo`, `sales`, `sale`, `salimos`, `salís`, `salen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `В 1-м лице добавляется -g-: yo salgo. Дальше спрягается как обычный глагол на -ir: sales, sale, salimos, salís, salen.`,
+        examples: [
+          [`Yo ___ de casa a las ocho en punto.`, `Я выхожу из дома ровно в восемь.`],
+          [`¿Con quién ___ tú esta noche?`, `С кем ты идёшь гулять сегодня вечером?`],
+          [`El autobús ___ de la plataforma tres.`, `Автобус отправляется с третьей платформы.`],
+          [`Nosotros ___ juntos los viernes.`, `Мы гуляем вместе по пятницам.`],
+          [`¿A qué hora ___ vosotros del trabajo?`, `В котором часу вы уходите с работы?`],
+          [`Ellos ___ del teatro muy contentos.`, `Они выходят из театра очень довольные.`]
+        ]
+      },
+      {
+        inf: `traer`,
+        ru: `приносить, привозить`,
+        group: `yo_special`,
+        forms: [`traigo`, `traes`, `trae`, `traemos`, `traéis`, `traen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `В 1-м лице добавляется целое окончание -igo: yo traigo. Остальные лица спрягаются по стандартной схеме -er.`,
+        examples: [
+          [`Yo ___ el pastel para la fiesta.`, `Я приношу торт на праздник.`],
+          [`¿Qué ___ tú en esa mochila?`, `Что ты несёшь в этом рюкзаке?`],
+          [`El cartero ___ una carta urgente.`, `Почтальон приносит срочное письмо.`],
+          [`Nosotros ___ buenas noticias hoy.`, `Мы приносим сегодня хорошие новости.`],
+          [`¿Vosotros ___ vuestras cámaras al museo?`, `Вы берёте с собой фотоаппараты в музей?`],
+          [`Ellos ___ regalos de su viaje.`, `Они привозят подарки из своей поездки.`]
+        ]
+      },
+      {
+        inf: `ver`,
+        ru: `видеть, смотреть`,
+        group: `yo_special`,
+        forms: [`veo`, `ves`, `ve`, `vemos`, `veis`, `ven`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `В 1-м лице сохраняется буква «e»: yo veo (а не *vo). В односложной форме vosotros «veis» знак ударения НЕ ставится!`,
+        examples: [
+          [`Yo ___ las montañas desde mi balcón.`, `Я вижу горы со своего балкона.`],
+          [`¿___ tú a alguien en la calle?`, `Ты видишь кого-нибудь на улице?`],
+          [`Él ___ una serie en español cada noche.`, `Он смотрит сериал на испанском каждый вечер.`],
+          [`Nosotros ___ a nuestros amigos los sábados.`, `Мы видимся с друзьями по субботам.`],
+          [`¿Vosotros ___ bien la pizarra?`, `Вы хорошо видите доску?`],
+          [`Ellos no ___ la diferencia entre las dos palabras.`, `Они не видят разницы между этими двумя словами.`]
+        ]
+      },
+      {
+        inf: `dar`,
+        ru: `давать`,
+        group: `yo_special`,
+        forms: [`doy`, `das`, `da`, `damos`, `dais`, `dan`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `В 1-м лице имеет окончание -oy: yo doy (как soy, estoy, voy). Форма vosotros «dais» односложная и пишется БЕЗ ударения.`,
+        examples: [
+          [`Yo te ___ mi palabra de honor.`, `Я даю тебе честное слово.`],
+          [`¿Qué ___ tú a tu hermano por su cumpleaños?`, `Что ты даришь брату на день рождения?`],
+          [`Esta ventana ___ al jardín interior.`, `Это окно выходит во внутренний сад.`],
+          [`Nosotros ___ un paseo por el parque.`, `Мы прогуливаемся по парку.`],
+          [`¿Vosotros ___ clases de baile?`, `Вы даёте уроки танцев?`],
+          [`Ellos siempre ___ buenos consejos.`, `Они всегда дают хорошие советы.`]
+        ]
+      },
+      {
+        inf: `saber`,
+        ru: `знать (факты), уметь`,
+        group: `yo_special`,
+        forms: [`sé`, `sabes`, `sabe`, `sabemos`, `sabéis`, `saben`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Особая форма yo «sé» обязательно пишется с графическим ударением (чтобы отличать от местоимения «se»). Остальные формы правильные.`,
+        examples: [
+          [`Yo no ___ dónde está el museo.`, `Я не знаю, где находится музей.`],
+          [`¿___ tú hablar italiano?`, `Ты умеешь говорить по-итальянски?`],
+          [`Ella ___ cocinar platos mexicanos.`, `Она умеет готовить мексиканские блюда.`],
+          [`Nosotros ___ la respuesta correcta.`, `Мы знаем правильный ответ.`],
+          [`¿Vosotros ___ a qué hora llega el tren?`, `Вы знаете, во сколько прибывает поезд?`],
+          [`Ellos ___ toda la verdad sobre el caso.`, `Они знают всю правду об этом деле.`]
+        ]
+      },
+      {
+        inf: `conocer`,
+        ru: `быть знакомым, знать (места, людей)`,
+        group: `yo_special`,
+        forms: [`conozco`, `conoces`, `conoce`, `conocemos`, `conocéis`, `conocen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Правило -cer/-cir: если перед -cer стоит гласная, в форме yo перед «c» добавляется «z»: conozco. Остальные формы регулярны.`,
+        examples: [
+          [`Yo ___ a muchos españoles en esta ciudad.`, `Я знаю многих испанцев в этом городе.`],
+          [`¿___ tú este barrio de Sevilla?`, `Ты знаешь этот район Севильи?`],
+          [`Ella ___ muy bien la literatura clásica.`, `Она очень хорошо знает классическую литературу.`],
+          [`Nosotros ___ a tu hermana desde niños.`, `Мы знаем твою сестру с детства.`],
+          [`¿Vosotros ___ algún buen restaurante aquí?`, `Вы знаете здесь какой-нибудь хороший ресторан?`],
+          [`Ellos no ___ todavía la ciudad.`, `Они ещё не знают город.`]
+        ]
+      },
+      {
+        inf: `conducir`,
+        ru: `водить машину, вести`,
+        group: `yo_special`,
+        forms: [`conduzco`, `conduces`, `conduce`, `conducimos`, `conducís`, `conducen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Перед -cir стоит гласная «u», поэтому в 1-м лице появляется «z» перед «c»: yo conduzco. Остальные формы спрягаются как обычный глагол на -ir.`,
+        examples: [
+          [`Yo no ___ nunca de noche.`, `Я никогда не вожу машину ночью.`],
+          [`¿___ tú con mucho tráfico hoy?`, `Ты сегодня едешь по сильным пробкам?`],
+          [`Mi padre ___ con mucha calma.`, `Мой отец водит очень спокойно.`],
+          [`Nosotros ___ por la autopista hacia la costa.`, `Мы едем по автостраде к побережью.`],
+          [`¿Vosotros ___ coche automático o manual?`, `Вы водите машину с автоматом или механикой?`],
+          [`Ellos ___ con cuidado cuando llueve.`, `Они водят осторожно, когда идёт дождь.`]
+        ]
+      },
+      {
+        inf: `traducir`,
+        ru: `переводить (текст, речь)`,
+        group: `yo_special`,
+        forms: [`traduzco`, `traduces`, `traduce`, `traducimos`, `traducís`, `traducen`],
+        bootMask: [2, 0, 0, 0, 0, 0],
+        tip: `Глагол на -ucir: в форме yo добавляется «z» перед «c» (traduzco). В формах tú, él и ellos буква «z» НЕ пишется: traduces, traduce, traducen!`,
+        examples: [
+          [`Yo ___ artículos técnicos del español al ruso.`, `Я перевожу технические статьи с испанского на русский.`],
+          [`Por favor, ¿me ___ tú esta frase?`, `Пожалуйста, ты переведёшь мне эту фразу?`],
+          [`Esta aplicación ___ textos en segundos.`, `Это приложение переводит тексты за секунды.`],
+          [`Nosotros ___ el menú para los turistas.`, `Мы переводим меню для туристов.`],
+          [`¿Vosotros ___ libros o películas?`, `Вы переводите книги или фильмы?`],
+          [`Ellos ___ documentos oficiales en la agencia.`, `Они переводят официальные документы в агентстве.`]
+        ]
+      },
+
+      // irregular (5)
+      {
+        inf: `ser`,
+        ru: `быть (постоянные качества, профессия, происхождение)`,
+        group: `irregular`,
+        forms: [`soy`, `eres`, `es`, `somos`, `sois`, `son`],
+        bootMask: [1, 1, 1, 1, 1, 1],
+        tip: `Полностью неправильный глагол: все 6 форм нужно запомнить наизусть. В форме vosotros «sois» ударение не ставится.`,
+        examples: [
+          [`Yo ___ estudiante de arquitectura.`, `Я студент архитектуры.`],
+          [`Tú ___ muy amable con todos.`, `Ты очень любезен со всеми.`],
+          [`Madrid ___ la capital de España.`, `Мадрид — столица Испании.`],
+          [`Nosotros ___ amigos desde la universidad.`, `Мы друзья со времён университета.`],
+          [`¿De dónde ___ vosotros?`, `Откуда вы родом?`],
+          [`Ellos ___ médicos en el hospital central.`, `Они врачи в центральной больнице.`]
+        ]
+      },
+      {
+        inf: `estar`,
+        ru: `быть, находиться (местоположение, состояние)`,
+        group: `irregular`,
+        forms: [`estoy`, `estás`, `está`, `estamos`, `estáis`, `están`],
+        bootMask: [1, 1, 1, 1, 1, 1],
+        tip: `В 1-м лице «estoy», а в формах tú, él, vosotros и ellos обязательно ставится ударение на последний слог: estás, está, estáis, están (иначе «esta» будет значить «эта»).`,
+        examples: [
+          [`Yo ___ muy contento con el resultado.`, `Я очень доволен результатом.`],
+          [`¿Cómo ___ tú hoy?`, `Как ты сегодня поживаешь?`],
+          [`El museo ___ cerca de la plaza mayor.`, `Музей находится рядом с главной площадью.`],
+          [`Nosotros ___ listos para salir.`, `Мы готовы выходить.`],
+          [`¿Dónde ___ vosotros ahora?`, `Где вы сейчас находитесь?`],
+          [`Las maletas ya ___ en el coche.`, `Чемоданы уже в машине.`]
+        ]
+      },
+      {
+        inf: `ir`,
+        ru: `идти, ехать`,
+        group: `irregular`,
+        forms: [`voy`, `vas`, `va`, `vamos`, `vais`, `van`],
+        bootMask: [1, 1, 1, 1, 1, 1],
+        tip: `Основа полностью меняется на «v-»: voy, vas, va, vamos, vais, van. В форме «vais» ударения нет. Предлог направления — «a».`,
+        examples: [
+          [`Yo ___ al supermercado a comprar fruta.`, `Я иду в супермаркет купить фруктов.`],
+          [`¿A dónde ___ tú tan rápido?`, `Куда ты так быстро идёшь?`],
+          [`Ella ___ al trabajo en metro.`, `Она ездит на работу на метро.`],
+          [`Nosotros ___ a la playa este domingo.`, `Мы едем на пляж в это воскресенье.`],
+          [`¿Vosotros ___ al concierto mañana?`, `Вы идёте завтра на концерт?`],
+          [`Ellos ___ de vacaciones a Granada.`, `Они едут в отпуск в Гранаду.`]
+        ]
+      },
+      {
+        inf: `tener`,
+        ru: `иметь`,
+        group: `irregular`,
+        forms: [`tengo`, `tienes`, `tiene`, `tenemos`, `tenéis`, `tienen`],
+        bootMask: [2, 1, 1, 0, 0, 1],
+        tip: `Смешанный тип: в 1-м лице окончание -go (tengo), а в формах tú, él, ellos происходит чередование e→ie (tienes, tiene, tienen). Nosotros и vosotros — регулярные.`,
+        examples: [
+          [`Yo ___ dos hermanos y una hermana.`, `У меня два брата и одна сестра.`],
+          [`¿Cuántos años ___ tú?`, `Сколько тебе лет?`],
+          [`Ella ___ mucho talento para la música.`, `У неё большой талант к музыке.`],
+          [`Nosotros ___ clase de español los martes.`, `У нас урок испанского по вторникам.`],
+          [`¿Vosotros ___ tiempo para un café?`, `У вас есть время на кофе?`],
+          [`Ellos ___ un perro muy simpático.`, `У них очень милая собака.`]
+        ]
+      },
+      {
+        inf: `venir`,
+        ru: `приходить, приезжать`,
+        group: `irregular`,
+        forms: [`vengo`, `vienes`, `viene`, `venimos`, `venís`, `vienen`],
+        bootMask: [2, 1, 1, 0, 0, 1],
+        tip: `Спрягается аналогично tener, но по III спряжению (-ir): yo vengo (-go), tú vienes (e→ie), nosotros venimos, vosotros venís.`,
+        examples: [
+          [`Yo ___ de la biblioteca con varios libros.`, `Я иду из библиотеки с несколькими книгами.`],
+          [`¿___ tú conmigo a la exposición?`, `Ты пойдёшь со мной на выставку?`],
+          [`El invierno ___ con días muy cortos.`, `Зима приходит с очень короткими днями.`],
+          [`Nosotros ___ a visitaros el sábado.`, `Мы приезжаем навестить вас в субботу.`],
+          [`¿De qué ciudad ___ vosotros?`, `Из какого города вы приехали?`],
+          [`Mis primos ___ a cenar esta noche.`, `Мои двоюродные братья приходят сегодня на ужин.`]
+        ]
+      }
+    ];
+
+    // Application State
+    let appState = {
+      mode: `practice`,
+      category: `all`,
+      personFilter: `all`,
+      correctCount: 0,
+      wrongCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      masteredVerbs: [],
+      weakVerbs: {},
+      history: []
+    };
+
+    let currentQuestion = null;
+    let questionChecked = false;
+    let verbTipUnlocked = false;
+    let questionCounter = 1;
+    let sidebarHintVisible = true;
+    let cardIndex = 0;
+    let cardFlipped = false;
+
+    function getFilteredVerbs() {
+      if (appState.category === `all`) return VERBS;
+      if (appState.category === `weak`) {
+        const list = VERBS.filter(v => (appState.weakVerbs[v.inf] || 0) > 0);
+        return list.length > 0 ? list : VERBS;
+      }
+      return VERBS.filter(v => v.group === appState.category);
+    }
+
+    function getAllowedPersonIndices() {
+      if (appState.personFilter === `yo`) return [0];
+      if (appState.personFilter === `no_vosotros`) return [0, 1, 2, 3, 5];
+      return [0, 1, 2, 3, 4, 5];
+    }
+
+    function pickNextQuestion(forceVerbInf) {
+      const pool = getFilteredVerbs();
+      let verb = null;
+      if (forceVerbInf) {
+        verb = VERBS.find(v => v.inf === forceVerbInf) || pool[0];
+      } else {
+        let candidates = pool;
+        if (currentQuestion && pool.length > 1) {
+          candidates = pool.filter(v => v.inf !== currentQuestion.verb.inf);
+        }
+        // Prefer weak verbs slightly when in 'all' or 'weak'
+        verb = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      const personIndices = getAllowedPersonIndices();
+      // If category is yo_special and user hasn't forced all, keep variety or weight yo 50%
+      let pIdx;
+      if (verb.group === `yo_special` && personIndices.includes(0) && personIndices.length > 1 && Math.random() < 0.5) {
+        pIdx = 0;
+      } else {
+        pIdx = personIndices[Math.floor(Math.random() * personIndices.length)];
+      }
+
+      currentQuestion = {
+        verb: verb,
+        personIdx: pIdx,
+        expected: verb.forms[pIdx],
+        pronoun: PRONOUNS[pIdx],
+        example: verb.examples[pIdx]
+      };
+      questionChecked = false;
+      verbTipUnlocked = false;
+      renderPracticeQuestion();
+    }
+
+    function renderPracticeQuestion() {
+      if (!currentQuestion) return;
+      const { verb, pronoun, example } = currentQuestion;
+      const groupInfo = GROUP_META[verb.group];
+
+      const badge = document.getElementById(`p-group-badge`);
+      const queueInfo = document.getElementById(`p-queue-info`);
+      const infEl = document.getElementById(`p-infinitive`);
+      const ruEl = document.getElementById(`p-ru`);
+      const pronEl = document.getElementById(`p-pronoun`);
+      const pronRuEl = document.getElementById(`p-pronoun-ru`);
+      const sentEl = document.getElementById(`p-sentence`);
+      const sentRuEl = document.getElementById(`p-sentence-ru`);
+      const inputEl = document.getElementById(`answer-input`);
+      const fbBox = document.getElementById(`feedback-box`);
+      const btnCheck = document.getElementById(`btn-check`);
+
+      if (badge) badge.textContent = groupInfo.badge;
+      if (queueInfo) {
+        const weakActiveCount = Object.keys(appState.weakVerbs).filter(k => appState.weakVerbs[k] > 0).length;
+        if (appState.category === `weak` && weakActiveCount === 0) {
+          queueInfo.textContent = `Задание ${questionCounter} · Ошибок нет — показаны все ${VERBS.length} гл.`;
+        } else {
+          queueInfo.textContent = `Задание ${questionCounter} · В выборке: ${getFilteredVerbs().length} гл.`;
+        }
+      }
+      if (infEl) infEl.textContent = verb.inf;
+      if (ruEl) ruEl.textContent = verb.ru;
+      if (pronEl) pronEl.textContent = pronoun.label;
+      if (pronRuEl) pronRuEl.textContent = pronoun.ru;
+
+      if (sentEl) {
+        const parts = example[0].split(`___`);
+        sentEl.innerHTML = `${escapeHtml(parts[0])}<span class="sentence-blank" id="p-blank">_____</span>${escapeHtml(parts[1] || ``)}`;
+      }
+      if (sentRuEl) sentRuEl.textContent = example[1];
+
+      if (inputEl) {
+        inputEl.value = ``;
+        inputEl.classList.remove(`is-correct`, `is-wrong`);
+        inputEl.disabled = false;
+        inputEl.placeholder = `Введите форму для ${pronoun.label.split(` / `)[0]}`;
+      }
+      if (btnCheck) btnCheck.disabled = false;
+      if (fbBox) {
+        fbBox.classList.remove(`is-visible`, `is-correct`, `is-wrong`);
+      }
+
+      renderSidebarHint();
+    }
+
+    function renderSidebarHint() {
+      if (!currentQuestion) return;
+      const { verb } = currentQuestion;
+      const meta = GROUP_META[verb.group];
+
+      const badge = document.getElementById(`side-rule-badge`);
+      const title = document.getElementById(`side-rule-title`);
+      const text = document.getElementById(`side-rule-text`);
+      const matrixLabel = document.getElementById(`side-matrix-label`);
+      const bootGrid = document.getElementById(`side-boot-grid`);
+      const bootCaption = document.getElementById(`side-boot-caption`);
+
+      if (badge) badge.textContent = meta.badge;
+      if (title) title.textContent = meta.title;
+      if (text) {
+        if (questionChecked || verbTipUnlocked) {
+          text.innerHTML = `<p style="margin:0 0 var(--space-xs) 0;">${escapeHtml(meta.summary)}</p><p style="margin:0;"><strong>Подсказка к «${escapeHtml(verb.inf)}»:</strong> ${escapeHtml(verb.tip)}</p>`;
+        } else {
+          text.innerHTML = `<p style="margin:0 0 var(--space-sm) 0;">${escapeHtml(meta.summary)}</p><button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0 var(--space-md); font-size: 0.8125rem;" onclick="unlockVerbTip()">Показать подсказку к «${escapeHtml(verb.inf)}»</button>`;
+        }
+      }
+
+      if (matrixLabel) {
+        matrixLabel.textContent = verb.group === `yo_special`
+          ? `Какие лица меняются (шаблон)`
+          : `Схема «сапожка» (La bota)`;
+      }
+
+      if (bootGrid) {
+        bootGrid.innerHTML = PRONOUNS.map((p, idx) => {
+          const mask = verb.bootMask[idx];
+          let cls = `boot-cell`;
+          let statusTxt = `обычное`;
+          if (mask === 1) {
+            cls += ` in-boot`;
+            statusTxt = verb.group === `irregular` ? `исключение` : `чередование`;
+          } else if (mask === 2) {
+            cls += ` is-yo-special`;
+            statusTxt = `особое yo`;
+          }
+          // Until answered, mask exact answer so we don't spoil it!
+          const displayVal = questionChecked ? verb.forms[idx] : statusTxt;
+          return `<div class="${cls}"><span class="boot-pronoun">${escapeHtml(p.label.split(` / `)[0])}</span><span>${escapeHtml(displayVal)}</span></div>`;
+        }).join(``);
+      }
+
+      if (bootCaption) {
+        bootCaption.innerHTML = questionChecked
+          ? `Показаны все 6 форм глагола <strong>${escapeHtml(verb.inf)}</strong>.`
+          : `Чтобы не подсказывать готовый ответ, формы появятся здесь сразу после проверки.`;
+      }
+    }
+
+    function unlockVerbTip() {
+      verbTipUnlocked = true;
+      renderSidebarHint();
+    }
+
+    function toggleSidebarHint() {
+      sidebarHintVisible = !sidebarHintVisible;
+      const content = document.getElementById(`side-hint-content`);
+      const btn = document.getElementById(`btn-toggle-hint`);
+      if (content) content.classList.toggle(`hidden`, !sidebarHintVisible);
+      if (btn) btn.textContent = sidebarHintVisible ? `Скрыть подсказку` : `Показать подсказку`;
+    }
+
+    function normalizeForAccentCheck(str) {
+      return str.normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).toLowerCase();
+    }
+
+    function handleCheckSubmit(event) {
+      if (event) event.preventDefault();
+      if (questionChecked) {
+        nextQuestion();
+        return;
+      }
+      const inputEl = document.getElementById(`answer-input`);
+      if (!inputEl || !currentQuestion) return;
+
+      const raw = inputEl.value.trim().toLowerCase();
+      if (!raw) {
+        showInlineWarning(`Введите спряжённую форму глагола перед проверкой.`);
+        inputEl.focus();
+        return;
+      }
+
+      evaluateAnswer(raw, false);
+    }
+
+    function showInlineWarning(msg) {
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbTitle = document.getElementById(`fb-title`);
+      const fbDiff = document.getElementById(`fb-diff`);
+      const fbRule = document.getElementById(`fb-rule`);
+      if (!fbBox) return;
+      fbBox.classList.remove(`is-correct`);
+      fbBox.classList.add(`is-visible`, `is-wrong`);
+      if (fbTitle) fbTitle.textContent = `Поле пустое`;
+      if (fbDiff) fbDiff.textContent = msg;
+      if (fbRule) fbRule.textContent = `Используйте спецсимволы (á, é, í, ó, ú, ñ) при необходимости.`;
+    }
+
+    function revealAnswer() {
+      if (!currentQuestion || questionChecked) return;
+      const inputEl = document.getElementById(`answer-input`);
+      if (inputEl) inputEl.value = currentQuestion.expected;
+      evaluateAnswer(currentQuestion.expected, true);
+    }
+
+    function evaluateAnswer(userAnswer, wasRevealed) {
+      const { verb, expected, pronoun } = currentQuestion;
+      const isCorrect = !wasRevealed && userAnswer === expected;
+      const accentMissing = !wasRevealed && !isCorrect && normalizeForAccentCheck(userAnswer) === normalizeForAccentCheck(expected);
+
+      questionChecked = true;
+      const inputEl = document.getElementById(`answer-input`);
+      const blankEl = document.getElementById(`p-blank`);
+      const btnCheck = document.getElementById(`btn-check`);
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbTitle = document.getElementById(`fb-title`);
+      const fbDiff = document.getElementById(`fb-diff`);
+      const fbRule = document.getElementById(`fb-rule`);
+
+      if (inputEl) {
+        inputEl.disabled = true;
+        inputEl.classList.remove(`is-correct`, `is-wrong`);
+        inputEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+      }
+      if (btnCheck) btnCheck.disabled = true;
+
+      if (blankEl) {
+        blankEl.textContent = expected;
+        blankEl.classList.remove(`is-correct`, `is-wrong`);
+        blankEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+      }
+
+      if (isCorrect) {
+        appState.correctCount += 1;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        // If verb was weak and answered right, reduce error weight or mark progress
+        if (appState.weakVerbs[verb.inf] && appState.weakVerbs[verb.inf] > 0) {
+          appState.weakVerbs[verb.inf] -= 1;
+          if (appState.weakVerbs[verb.inf] <= 0) delete appState.weakVerbs[verb.inf];
+        }
+        if (!appState.masteredVerbs.includes(verb.inf) && !appState.weakVerbs[verb.inf]) {
+          appState.masteredVerbs.push(verb.inf);
+        }
+      } else {
+        appState.wrongCount += 1;
+        appState.streak = 0;
+        appState.weakVerbs[verb.inf] = (appState.weakVerbs[verb.inf] || 0) + 1;
+        appState.masteredVerbs = appState.masteredVerbs.filter(v => v !== verb.inf);
+      }
+
+      appState.history.unshift({
+        inf: verb.inf,
+        form: expected,
+        ok: isCorrect
+      });
+      if (appState.history.length > 10) appState.history.pop();
+
+      if (fbBox) {
+        fbBox.classList.remove(`is-correct`, `is-wrong`);
+        fbBox.classList.add(`is-visible`, isCorrect ? `is-correct` : `is-wrong`);
+      }
+
+      if (fbTitle) {
+        if (isCorrect) {
+          fbTitle.textContent = `Отлично! Ответ верный`;
+        } else if (wasRevealed) {
+          fbTitle.textContent = `Подсказка показана`;
+        } else if (accentMissing) {
+          fbTitle.textContent = `Почти! Не хватает знака ударения`;
+        } else {
+          fbTitle.textContent = `Есть ошибка — разберём правило`;
+        }
+      }
+
+      if (fbDiff) {
+        if (isCorrect) {
+          fbDiff.innerHTML = `<span><strong>${escapeHtml(pronoun.label.split(` / `)[0])} ${escapeHtml(expected)}</strong> — точное попадание.</span>`;
+        } else {
+          fbDiff.innerHTML = `<span>Ваш ответ: <strong>${escapeHtml(wasRevealed ? `пропущено` : userAnswer)}</strong></span><span>Правильно: <strong>${escapeHtml(expected)}</strong></span>`;
+        }
+      }
+
+      if (fbRule) {
+        fbRule.textContent = verb.tip;
+      }
+
+      renderSidebarHint();
+      updateMetricsUI();
+      renderHistoryPills();
+      saveState();
+    }
+
+    function nextQuestion() {
+      questionCounter += 1;
+      pickNextQuestion();
+      const inputEl = document.getElementById(`answer-input`);
+      if (inputEl) inputEl.focus();
+    }
+
+    function insertAccent(ch) {
+      const inputEl = document.getElementById(`answer-input`);
+      if (!inputEl || inputEl.disabled) return;
+      const start = inputEl.selectionStart || inputEl.value.length;
+      const end = inputEl.selectionEnd || inputEl.value.length;
+      inputEl.value = inputEl.value.slice(0, start) + ch + inputEl.value.slice(end);
+      inputEl.focus();
+      inputEl.setSelectionRange(start + 1, start + 1);
+    }
+
+    function renderHistoryPills() {
+      const container = document.getElementById(`history-pills`);
+      if (!container) return;
+      if (appState.history.length === 0) {
+        container.innerHTML = `<span style="font-size:0.8125rem; color: var(--on-surface-variant);">Здесь появятся ваши последние ответы</span>`;
+        return;
+      }
+      container.innerHTML = appState.history.map(item =>
+        `<span class="hist-pill ${item.ok ? `ok` : `err`}">${item.ok ? `✓` : `✗`} ${escapeHtml(item.form)}</span>`
+      ).join(``);
+    }
+
+    function updateMetricsUI() {
+      const total = appState.correctCount + appState.wrongCount;
+      const acc = total > 0 ? Math.round((appState.correctCount / total) * 100) : 0;
+      const weakKeys = Object.keys(appState.weakVerbs).filter(k => appState.weakVerbs[k] > 0);
+
+      const elAcc = document.getElementById(`stat-accuracy`);
+      const elSub = document.getElementById(`stat-correct-sub`);
+      const elStreak = document.getElementById(`stat-streak`);
+      const elBest = document.getElementById(`stat-best-streak`);
+      const elMastered = document.getElementById(`stat-mastered`);
+      const elWrong = document.getElementById(`stat-wrong`);
+      const elWeakSub = document.getElementById(`stat-weak-count`);
+      const elWeakChip = document.getElementById(`weak-chip-count`);
+
+      if (elAcc) elAcc.textContent = `${acc}%`;
+      if (elSub) elSub.textContent = `${appState.correctCount} из ${total} ответов`;
+      if (elStreak) elStreak.textContent = String(appState.streak);
+      if (elBest) elBest.textContent = `Рекорд: ${appState.bestStreak}`;
+      if (elMastered) elMastered.textContent = `${appState.masteredVerbs.length} / ${VERBS.length}`;
+      if (elWrong) elWrong.textContent = String(appState.wrongCount);
+      if (elWeakSub) elWeakSub.textContent = `Сложных глаголов: ${weakKeys.length}`;
+      if (elWeakChip) elWeakChip.textContent = `(${weakKeys.length})`;
+    }
+
+    // Mode & Filter Switching
+    function setMode(mode) {
+      appState.mode = mode;
+      const practiceWs = document.getElementById(`workspace-practice`);
+      const cardsWs = document.getElementById(`workspace-cards`);
+      const tabPractice = document.getElementById(`tab-practice`);
+      const tabCards = document.getElementById(`tab-cards`);
+      const personWrap = document.getElementById(`person-filter-wrap`);
+
+      if (mode === `practice`) {
+        if (practiceWs) practiceWs.classList.remove(`hidden`);
+        if (cardsWs) cardsWs.classList.add(`hidden`);
+        if (tabPractice) { tabPractice.classList.add(`is-active`); tabPractice.setAttribute(`aria-selected`, `true`); }
+        if (tabCards) { tabCards.classList.remove(`is-active`); tabCards.setAttribute(`aria-selected`, `false`); }
+        if (personWrap) personWrap.classList.remove(`hidden`);
+      } else {
+        if (practiceWs) practiceWs.classList.add(`hidden`);
+        if (cardsWs) cardsWs.classList.remove(`hidden`);
+        if (tabPractice) { tabPractice.classList.remove(`is-active`); tabPractice.setAttribute(`aria-selected`, `false`); }
+        if (tabCards) { tabCards.classList.add(`is-active`); tabCards.setAttribute(`aria-selected`, `true`); }
+        if (personWrap) personWrap.classList.add(`hidden`);
+        renderFlashcardView();
+        renderVerbBrowserGrid();
+      }
+      saveState();
+    }
+
+    function setCategory(cat) {
+      appState.category = cat;
+      const btns = document.querySelectorAll(`#category-filters .chip-btn`);
+      btns.forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.cat === cat);
+      });
+      cardIndex = 0;
+      cardFlipped = false;
+      pickNextQuestion();
+      if (appState.mode === `cards`) {
+        renderFlashcardView();
+        renderVerbBrowserGrid();
+      }
+      saveState();
+    }
+
+    function setPersonFilter(pf) {
+      appState.personFilter = pf;
+      const btns = document.querySelectorAll(`#person-filter-wrap .chip-btn`);
+      btns.forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.person === pf);
+      });
+      pickNextQuestion();
+      saveState();
+    }
+
+    // Flashcards Logic
+    function renderFlashcardView() {
+      const list = getFilteredVerbs();
+      if (cardIndex >= list.length) cardIndex = 0;
+      if (cardIndex < 0) cardIndex = list.length - 1;
+      const verb = list[cardIndex];
+      const meta = GROUP_META[verb.group];
+      const isMastered = appState.masteredVerbs.includes(verb.inf);
+
+      const fcBadge = document.getElementById(`fc-badge`);
+      const fcIndex = document.getElementById(`fc-index`);
+      const fcFront = document.getElementById(`fc-front`);
+      const fcBack = document.getElementById(`fc-back`);
+      const fcInf = document.getElementById(`fc-infinitive`);
+      const fcRu = document.getElementById(`fc-ru`);
+      const fcBackInf = document.getElementById(`fc-back-inf`);
+      const fcBackRu = document.getElementById(`fc-back-ru`);
+      const fcTbody = document.getElementById(`fc-table-body`);
+      const fcBackEx = document.getElementById(`fc-back-example`);
+      const fcStatus = document.getElementById(`fc-status-pill`);
+      const fcFlipHint = document.getElementById(`fc-flip-hint`);
+      const btnMastered = document.getElementById(`btn-toggle-mastered`);
+      const fcRuleTitle = document.getElementById(`fc-rule-title`);
+      const fcRuleDetail = document.getElementById(`fc-rule-detail`);
+      const fcTip = document.getElementById(`fc-memory-tip`);
+
+      if (fcBadge) fcBadge.textContent = meta.badge;
+      if (fcIndex) fcIndex.textContent = `Карточка ${cardIndex + 1} из ${list.length}`;
+      if (fcInf) fcInf.textContent = verb.inf;
+      if (fcRu) fcRu.textContent = verb.ru;
+      if (fcBackInf) fcBackInf.textContent = verb.inf;
+      if (fcBackRu) fcBackRu.textContent = verb.ru;
+
+      if (fcFront) fcFront.classList.toggle(`hidden`, cardFlipped);
+      if (fcBack) fcBack.classList.toggle(`hidden`, !cardFlipped);
+
+      if (fcTbody) {
+        fcTbody.innerHTML = PRONOUNS.map((p, i) => {
+          const mask = verb.bootMask[i];
+          const formHtml = mask > 0
+            ? `<span class="conj-stem-irr">${escapeHtml(verb.forms[i])}</span>`
+            : `<span>${escapeHtml(verb.forms[i])}</span>`;
+          const mark = mask === 1
+            ? (verb.group === `irregular` ? `исключение` : `в сапожке`)
+            : (mask === 2 ? `особое yo` : `основа инфинитива`);
+          return `<tr><td>${escapeHtml(p.label)}</td><td>${formHtml}</td><td class="conj-boot-mark">${mark}</td></tr>`;
+        }).join(``);
+      }
+
+      if (fcBackEx) {
+        const filled = verb.examples[0][0].replace(`___`, verb.forms[0]);
+        fcBackEx.innerHTML = `<strong>Пример:</strong> ${escapeHtml(filled)} — <em>${escapeHtml(verb.examples[0][1])}</em>`;
+      }
+
+      if (fcStatus) {
+        fcStatus.textContent = isMastered ? `✓ Освоен` : `В изучении`;
+      }
+      if (fcFlipHint) {
+        fcFlipHint.textContent = cardFlipped ? `Обратная сторона · Нажмите, чтобы скрыть` : `Лицевая сторона · Нажмите для ответа`;
+      }
+      if (btnMastered) {
+        btnMastered.textContent = isMastered ? `Снять отметку «Освоен»` : `Отметить как освоенный`;
+      }
+      if (fcRuleTitle) fcRuleTitle.textContent = meta.title;
+      if (fcRuleDetail) fcRuleDetail.textContent = meta.summary;
+      if (fcTip) fcTip.textContent = verb.tip;
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      renderFlashcardView();
+    }
+
+    function handleCardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipCard();
+      }
+    }
+
+    function nextCard() {
+      const list = getFilteredVerbs();
+      cardIndex = (cardIndex + 1) % list.length;
+      cardFlipped = false;
+      renderFlashcardView();
+      renderVerbBrowserGrid();
+    }
+
+    function prevCard() {
+      const list = getFilteredVerbs();
+      cardIndex = (cardIndex - 1 + list.length) % list.length;
+      cardFlipped = false;
+      renderFlashcardView();
+      renderVerbBrowserGrid();
+    }
+
+    function toggleCardMastered() {
+      const list = getFilteredVerbs();
+      const verb = list[cardIndex];
+      if (!verb) return;
+      if (appState.masteredVerbs.includes(verb.inf)) {
+        appState.masteredVerbs = appState.masteredVerbs.filter(v => v !== verb.inf);
+      } else {
+        appState.masteredVerbs.push(verb.inf);
+        if (appState.weakVerbs[verb.inf]) delete appState.weakVerbs[verb.inf];
+      }
+      updateMetricsUI();
+      renderFlashcardView();
+      renderVerbBrowserGrid();
+      saveState();
+    }
+
+    function selectVerbInCards(idx) {
+      cardIndex = idx;
+      cardFlipped = true;
+      renderFlashcardView();
+      renderVerbBrowserGrid();
+    }
+
+    function renderVerbBrowserGrid() {
+      const grid = document.getElementById(`verb-browser-grid`);
+      const countLabel = document.getElementById(`grid-count-label`);
+      if (!grid) return;
+      const list = getFilteredVerbs();
+      if (countLabel) countLabel.textContent = `Показано: ${list.length} гл.`;
+
+      grid.innerHTML = list.map((v, idx) => {
+        const isSelected = idx === cardIndex;
+        const isMastered = appState.masteredVerbs.includes(v.inf);
+        return `
+          <button type="button" class="verb-mini-card ${isSelected ? `is-selected` : ``} ${isMastered ? `is-mastered` : ``}" onclick="selectVerbInCards(${idx})">
+            <div class="verb-mini-head">
+              <span class="verb-mini-inf">${escapeHtml(v.inf)}</span>
+              <span class="verb-mini-yo">yo ${escapeHtml(v.forms[0])}</span>
+            </div>
+            <span class="verb-mini-ru">${escapeHtml(v.ru)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function openCurrentInCards() {
+      if (!currentQuestion) return;
+      const list = getFilteredVerbs();
+      const foundIdx = list.findIndex(v => v.inf === currentQuestion.verb.inf);
+      if (foundIdx >= 0) {
+        cardIndex = foundIdx;
+      } else {
+        appState.category = `all`;
+        document.querySelectorAll(`#category-filters .chip-btn`).forEach(b => b.classList.toggle(`is-active`, b.dataset.cat === `all`));
+        cardIndex = VERBS.findIndex(v => v.inf === currentQuestion.verb.inf);
+      }
+      cardFlipped = true;
+      setMode(`cards`);
+    }
+
+    function practiceThisVerb() {
+      const list = getFilteredVerbs();
+      const verb = list[cardIndex];
+      setMode(`practice`);
+      if (verb) pickNextQuestion(verb.inf);
+    }
+
+    function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Сбросить прогресс`;
+      }
+      appState.correctCount = 0;
+      appState.wrongCount = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.masteredVerbs = [];
+      appState.weakVerbs = {};
+      appState.history = [];
+      updateMetricsUI();
+      renderHistoryPills();
+      if (appState.mode === `cards`) {
+        renderFlashcardView();
+        renderVerbBrowserGrid();
+      }
+      saveState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Start fresh
+        }
+      }
+
+      // Sync UI filters from restored state
+      document.querySelectorAll(`#category-filters .chip-btn`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.cat === appState.category);
+      });
+      document.querySelectorAll(`#person-filter-wrap .chip-btn`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.person === appState.personFilter);
+      });
+
+      updateMetricsUI();
+      renderHistoryPills();
+      pickNextQuestion();
+      setMode(appState.mode || `practice`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
