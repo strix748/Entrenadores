@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Предлоги и наречия места в испанском языке — Тренажёр и справочник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9f3d1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border: #c98a6b;
+      --secondary: #8f6524;
+      --secondary-border: #c4b29e;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+      --on-error-container: #7f1d1d;
+      --error-border: #e2b4af;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Cyrillic + Latin Extended support) */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-label: 'Manrope', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared semantic & focus tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Focused Tool + Cormorant display step-up) */
+      --display-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.375rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-block {
+      padding-top: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lead-text {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0;
+      font-size: var(--body-size);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Section titles */
+    .section-head {
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Metric arch cards (Terracotta signature) */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Trainer shell */
+    .trainer-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .trainer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .mode-count {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-btn.is-active .mode-count {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary.is-armed {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .btn-secondary.is-toggled {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Main trainer card */
+    .trainer-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      container-type: inline-size;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .sentence-stage {
+      margin-bottom: var(--space-lg);
+    }
+
+    .es-sentence {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 120px;
+      padding: 0 var(--space-sm);
+      margin-inline: var(--space-xs);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-style: italic;
+      text-align: center;
+      background: var(--primary-container);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .blank-slot.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-bottom-color: var(--tertiary);
+      font-style: normal;
+    }
+
+    .blank-slot.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-bottom-color: var(--error);
+      font-style: normal;
+    }
+
+    .ru-prompt {
+      font-size: 1.0625rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cue-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Mode 1: Multiple choice options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    @container (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--primary-border);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    .option-btn.is-correct .option-key {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Mode 2: Manual typing input */
+    .manual-area {
+      margin-bottom: var(--space-lg);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .input-wrap {
+      flex: 1 1 260px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      outline: none;
+      background: var(--surface-card);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+
+    .text-input.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .text-input.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .diacritic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .diacritic-label {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .char-btn {
+      min-width: 38px;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .char-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .hint-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Feedback banner */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+      border: 1px solid transparent;
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .feedback-sentence {
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .feedback-explain {
+      margin: 0;
+      font-size: 0.9375rem;
+      opacity: 0.95;
+    }
+
+    /* Card footer nav */
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Progress bar & map */
+    .progress-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .dots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .q-dot:hover {
+      background: var(--surface-container-high);
+    }
+
+    .q-dot.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .q-dot.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+
+    /* Completion banner */
+    .completion-banner {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .completion-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-primary-container);
+    }
+
+    .completion-desc {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Section divider band */
+    .rules-section {
+      padding-top: var(--space-md);
+    }
+
+    /* Interactive Spatial Diagram */
+    .spatial-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .spatial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .spatial-svg-wrap {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .spatial-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-group {
+      cursor: pointer;
+    }
+
+    .hotspot-pill {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.2;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .hotspot-text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .hotspot-group:hover .hotspot-pill {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+
+    .hotspot-group.is-selected .hotspot-pill {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+
+    .hotspot-group.is-selected .hotspot-text {
+      fill: var(--on-primary);
+    }
+
+    .spatial-detail {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .spatial-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: var(--space-md);
+    }
+
+    .spatial-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .spatial-chip.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .spatial-readout-term {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .spatial-readout-trans {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .spatial-readout-ex {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: 0;
+    }
+
+    .spatial-readout-es {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .spatial-readout-ru {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Reference directory controls & table */
+    .ref-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.is-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .ref-table-wrap {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .ref-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .ref-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .ref-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ref-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    .ref-term {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .ref-translation {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .ref-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .example-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .example-es {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .example-ru {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: block;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .is-hidden-trans .example-ru {
+      opacity: 0;
+      user-select: none;
+    }
+
+    /* Nuances grid */
+    .nuances-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .nuance-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .nuance-card.is-accent {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .nuance-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .nuance-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .nuance-body {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .nuance-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .nuance-list strong {
+      color: var(--on-surface);
+    }
+
+    .code-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .spatial-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nuances-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .trainer-card {
+        padding: var(--space-md);
+      }
+      .ref-table thead {
+        display: none;
+      }
+      .ref-table, .ref-table tbody, .ref-table tr, .ref-table td {
+        display: block;
+        width: 100%;
+      }
+      .ref-table tbody tr {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+      .ref-table tbody td {
+        padding: var(--space-xs) 0;
+        border-bottom: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker">Испанский язык · Castellano peninsular</span>
+        <span class="badge-emerald">38 заданий · 18 предлогов и наречий</span>
+      </div>
+      <h1 class="title">Предлоги и наречия <em>места</em> в испанском языке</h1>
+      <p class="lead-text">
+        Отработайте пространственные конструкции в европейском испанском языке в двух интерактивных режимах — от теста с перемешанными вариантами до самостоятельного ввода, — а затем сверьтесь со справочником и грамматическими правилами ниже.
+      </p>
+      <div class="ornament-rule" aria-hidden="true"><span>◆ Интерактивный тренажёр ◆</span></div>
+    </header>
+
+    <!-- SECTION 1: INTERACTIVE TRAINER AT THE VERY TOP -->
+    <main class="trainer-shell" id="trainer-section">
+      <!-- Mode switch & global actions -->
+      <div class="trainer-toolbar">
+        <div class="mode-switch" role="tablist" aria-label="Режимы тренажёра">
+          <button type="button" role="tab" id="tab-mc" class="mode-btn is-active" aria-selected="true" onclick="switchMode('mc')">
+            <span>Режим 1: Выбор ответа</span>
+            <span class="mode-count" id="mc-tab-badge">0 / 38</span>
+          </button>
+          <button type="button" role="tab" id="tab-input" class="mode-btn" aria-selected="false" onclick="switchMode('input')">
+            <span>Режим 2: Ввод вручную</span>
+            <span class="mode-count" id="input-tab-badge">0 / 38</span>
+          </button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="shuffle-btn" class="btn-secondary" onclick="toggleShuffleQuestions()">
+            <span>Перемешать вопросы</span>
+          </button>
+          <button type="button" id="reset-btn" class="btn-secondary" onclick="handleResetClick(this)">
+            <span>Пройти заново</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Counters (4 Terracotta arch cards) -->
+      <div class="metrics-row" aria-live="polite">
+        <div class="arch-card is-featured">
+          <div class="arch-label">Верные ответы</div>
+          <div class="arch-value" id="stat-correct">0</div>
+          <div class="arch-caption" id="stat-correct-sub">в текущем режиме</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Выполнено</div>
+          <div class="arch-value" id="stat-answered">0 / 38</div>
+          <div class="arch-caption" id="stat-remaining">осталось 38</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Точность</div>
+          <div class="arch-value" id="stat-accuracy">0%</div>
+          <div class="arch-caption" id="stat-errors">ошибок: 0</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Серия</div>
+          <div class="arch-value" id="stat-streak">0</div>
+          <div class="arch-caption" id="stat-best-streak">рекорд: 0</div>
+        </div>
+      </div>
+
+      <!-- Completion banner (shown when all 38 tasks in current mode are answered) -->
+      <div class="completion-banner" id="completion-banner" hidden>
+        <div>
+          <h2 class="completion-title" id="completion-title">Режим полностью пройден!</h2>
+          <p class="completion-desc" id="completion-desc"></p>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn-secondary" id="completion-switch-btn" onclick="switchToOtherMode()">Перейти ко второму режиму</button>
+          <button type="button" class="btn-primary" onclick="resetCurrentModeImmediate()">Пройти заново</button>
+        </div>
+      </div>
+
+      <!-- Active question card -->
+      <section class="trainer-card" aria-label="Карточка задания">
+        <div class="question-meta">
+          <span class="question-index" id="q-index-label">Задание 1 из 38</span>
+          <span class="topic-pill" id="q-topic-label">Простой предлог</span>
+        </div>
+
+        <div class="sentence-stage">
+          <p class="es-sentence" id="q-sentence"></p>
+          <p class="ru-prompt" id="q-ru-prompt"></p>
+        </div>
+
+        <!-- Mode 1 container -->
+        <div id="mode-mc-area">
+          <div class="options-grid" id="mc-options-grid"></div>
+        </div>
+
+        <!-- Mode 2 container -->
+        <div id="mode-input-area" hidden>
+          <form id="manual-form" onsubmit="submitManualAnswer(event)" novalidate>
+            <label for="manual-input" class="input-label">Введите испанский предлог или наречие (учитывая «de» или слияние «del» / «al»):</label>
+            <div class="input-row">
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="manual-input"
+                  class="text-input"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="Например: debajo del"
+                >
+              </div>
+              <button type="submit" id="manual-submit-btn" class="btn-primary">Проверить</button>
+              <button type="button" id="manual-hint-btn" class="btn-secondary" onclick="toggleManualHint()">Подсказка</button>
+            </div>
+          </form>
+
+          <div class="diacritic-bar" aria-label="Быстрая вставка испанских букв">
+            <span class="diacritic-label">Испанские буквы:</span>
+            <button type="button" class="char-btn" onclick="insertAccentChar('á')">á</button>
+            <button type="button" class="char-btn" onclick="insertAccentChar('é')">é</button>
+            <button type="button" class="char-btn" onclick="insertAccentChar('í')">í</button>
+            <button type="button" class="char-btn" onclick="insertAccentChar('ó')">ó</button>
+            <button type="button" class="char-btn" onclick="insertAccentChar('ú')">ú</button>
+            <button type="button" class="char-btn" onclick="insertAccentChar('ñ')">ñ</button>
+          </div>
+
+          <div class="hint-box" id="manual-hint-box" hidden></div>
+        </div>
+
+        <!-- Instant check feedback -->
+        <div class="feedback-box" id="feedback-box" hidden aria-live="polite">
+          <p class="feedback-title" id="feedback-title"></p>
+          <p class="feedback-sentence" id="feedback-sentence"></p>
+          <p class="feedback-explain" id="feedback-explain"></p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="card-nav">
+          <div class="nav-group">
+            <button type="button" id="prev-btn" class="btn-secondary" onclick="goRelative(-1)">← Назад</button>
+            <button type="button" id="next-btn" class="btn-primary" onclick="goRelative(1)">Следующее задание →</button>
+          </div>
+          <button type="button" id="next-unanswered-btn" class="btn-secondary" onclick="goNextUnanswered()">К нерешённому</button>
+        </div>
+      </section>
+
+      <!-- Progress bar and clickable question map -->
+      <div class="progress-panel">
+        <div class="progress-top">
+          <span class="question-index">Карта заданий</span>
+          <span class="cue-tag" id="map-legend">Зелёный — верно · Красный — ошибка</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="dots-grid" id="dots-grid" role="navigation" aria-label="Навигация по заданиям"></div>
+      </div>
+    </main>
+
+    <!-- SECTION 2: GRAMMAR RULES & REFERENCE DIRECTORY IMMEDIATELY BELOW -->
+    <section class="rules-section" id="grammar-rules" aria-labelledby="rules-heading">
+      <div class="ornament-rule" aria-hidden="true"><span>◆ Правила и справочник ◆</span></div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="rules-heading">Справочник предлогов и наречий <em>места</em></h2>
+        <p class="section-subtitle">
+          Все 18 пространственных предлогов и наречий с точными оттенками значений, примерами из европейского испанского (castellano) и интерактивной схемой расположения объектов.
+        </p>
+      </div>
+
+      <!-- Interactive Spatial Diagram -->
+      <div class="spatial-box">
+        <div class="section-head">
+          <h3 class="nuance-title">Наглядная карта пространства</h3>
+          <p class="section-subtitle">Нажмите на любой предлог на схеме или в списке справа, чтобы увидеть точное пространственное значение и пример.</p>
+        </div>
+        <div class="spatial-layout">
+          <div class="spatial-svg-wrap">
+            <svg class="spatial-svg" viewBox="0 0 540 340" role="img" aria-label="Схема расположения объектов для испанских предлогов места">
+              <!-- Ground / Room floor -->
+              <rect x="20" y="255" width="500" height="4" rx="2" fill="var(--outline-variant)" />
+              <!-- Outer house / frame for dentro / fuera / alrededor -->
+              <rect x="135" y="95" width="270" height="160" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <!-- Table inside center -->
+              <rect x="220" y="185" width="100" height="10" rx="3" fill="var(--secondary)" />
+              <rect x="232" y="195" width="8" height="60" fill="var(--secondary)" />
+              <rect x="300" y="195" width="8" height="60" fill="var(--secondary)" />
+              <!-- Book on table (sobre) -->
+              <rect x="252" y="175" width="36" height="10" rx="2" fill="var(--primary)" />
+              <!-- Lamp / Mirror above table (encima de) -->
+              <line x1="270" y1="95" x2="270" y2="122" stroke="var(--on-surface-variant)" stroke-width="2" />
+              <polygon points="252,136 288,136 278,122 262,122" fill="var(--data-3)" />
+              <!-- Cat / box under table (debajo de) -->
+              <rect x="255" y="226" width="30" height="26" rx="4" fill="var(--tertiary)" />
+
+              <!-- Left chair (a la izquierda de) & Right chair (a la derecha de) -->
+              <rect x="155" y="205" width="34" height="50" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="350" y="205" width="34" height="50" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+
+              <!-- Clickable hotspots -->
+              <g class="hotspot-group is-selected" data-term="encima de" onclick="selectSpatialTerm('encima de')" tabindex="0" onkeydown="handleSvgKey(event, 'encima de')">
+                <rect class="hotspot-pill" x="222" y="54" width="96" height="24" rx="12" />
+                <text class="hotspot-text" x="270" y="70" text-anchor="middle">encima de</text>
+              </g>
+              <g class="hotspot-group" data-term="sobre" onclick="selectSpatialTerm('sobre')" tabindex="0" onkeydown="handleSvgKey(event, 'sobre')">
+                <rect class="hotspot-pill" x="235" y="148" width="70" height="22" rx="11" />
+                <text class="hotspot-text" x="270" y="163" text-anchor="middle">sobre</text>
+              </g>
+              <g class="hotspot-group" data-term="debajo de" onclick="selectSpatialTerm('debajo de')" tabindex="0" onkeydown="handleSvgKey(event, 'debajo de')">
+                <rect class="hotspot-pill" x="222" y="266" width="96" height="24" rx="12" />
+                <text class="hotspot-text" x="270" y="282" text-anchor="middle">debajo de</text>
+              </g>
+              <g class="hotspot-group" data-term="a la izquierda de" onclick="selectSpatialTerm('a la izquierda de')" tabindex="0" onkeydown="handleSvgKey(event, 'a la izquierda de')">
+                <rect class="hotspot-pill" x="108" y="170" width="106" height="24" rx="12" />
+                <text class="hotspot-text" x="161" y="186" text-anchor="middle">a la izquierda de</text>
+              </g>
+              <g class="hotspot-group" data-term="a la derecha de" onclick="selectSpatialTerm('a la derecha de')" tabindex="0" onkeydown="handleSvgKey(event, 'a la derecha de')">
+                <rect class="hotspot-pill" x="326" y="170" width="104" height="24" rx="12" />
+                <text class="hotspot-text" x="378" y="186" text-anchor="middle">a la derecha de</text>
+              </g>
+              <g class="hotspot-group" data-term="dentro de" onclick="selectSpatialTerm('dentro de')" tabindex="0" onkeydown="handleSvgKey(event, 'dentro de')">
+                <rect class="hotspot-pill" x="150" y="106" width="84" height="24" rx="12" />
+                <text class="hotspot-text" x="192" y="122" text-anchor="middle">dentro de</text>
+              </g>
+              <g class="hotspot-group" data-term="fuera de" onclick="selectSpatialTerm('fuera de')" tabindex="0" onkeydown="handleSvgKey(event, 'fuera de')">
+                <rect class="hotspot-pill" x="22" y="120" width="82" height="24" rx="12" />
+                <text class="hotspot-text" x="63" y="136" text-anchor="middle">fuera de</text>
+              </g>
+              <g class="hotspot-group" data-term="lejos de" onclick="selectSpatialTerm('lejos de')" tabindex="0" onkeydown="handleSvgKey(event, 'lejos de')">
+                <rect class="hotspot-pill" x="438" y="120" width="82" height="24" rx="12" />
+                <text class="hotspot-text" x="479" y="136" text-anchor="middle">lejos de</text>
+              </g>
+              <g class="hotspot-group" data-term="alrededor de" onclick="selectSpatialTerm('alrededor de')" tabindex="0" onkeydown="handleSvgKey(event, 'alrededor de')">
+                <rect class="hotspot-pill" x="218" y="16" width="104" height="24" rx="12" />
+                <text class="hotspot-text" x="270" y="32" text-anchor="middle">alrededor de</text>
+              </g>
+              <g class="hotspot-group" data-term="junto a" onclick="selectSpatialTerm('junto a')" tabindex="0" onkeydown="handleSvgKey(event, 'junto a')">
+                <rect class="hotspot-pill" x="326" y="106" width="70" height="24" rx="12" />
+                <text class="hotspot-text" x="361" y="122" text-anchor="middle">junto a</text>
+              </g>
+              <g class="hotspot-group" data-term="entre" onclick="selectSpatialTerm('entre')" tabindex="0" onkeydown="handleSvgKey(event, 'entre')">
+                <rect class="hotspot-pill" x="236" y="302" width="68" height="24" rx="12" />
+                <text class="hotspot-text" x="270" y="318" text-anchor="middle">entre</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="spatial-detail" aria-live="polite">
+            <div class="spatial-chip-list" id="spatial-chips"></div>
+            <h4 class="spatial-readout-term" id="spatial-term">encima de</h4>
+            <p class="spatial-readout-trans" id="spatial-trans">над, сверху (выше объекта)</p>
+            <p class="spatial-readout-ex">
+              <span class="spatial-readout-es" id="spatial-es">El espejo está encima de la cama.</span>
+              <span class="spatial-readout-ru" id="spatial-ru">Зеркало висит над кроватью.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Reference Directory of all 18 items -->
+      <div class="ref-controls">
+        <div class="filter-pills" role="group" aria-label="Фильтр справочника">
+          <button type="button" class="filter-pill is-active" data-filter="all" onclick="filterReference('all', this)">Все (18)</button>
+          <button type="button" class="filter-pill" data-filter="with-de" onclick="filterReference('with-de', this)">С предлогом «de» (13)</button>
+          <button type="button" class="filter-pill" data-filter="no-de" onclick="filterReference('no-de', this)">Без «de» (5)</button>
+          <button type="button" class="filter-pill" data-filter="distance" onclick="filterReference('distance', this)">Дистанция и стороны</button>
+        </div>
+        <button type="button" id="toggle-trans-btn" class="btn-secondary" onclick="toggleReferenceTranslations()">
+          Скрыть переводы примеров
+        </button>
+      </div>
+
+      <div class="ref-table-wrap" id="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Предлог / наречие</th>
+              <th style="width: 30%;">Перевод и употребление</th>
+              <th style="width: 48%;">Примеры предложений (ES / RU)</th>
+            </tr>
+          </thead>
+          <tbody id="ref-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Important Grammatical Nuances -->
+      <div class="section-head">
+        <h3 class="section-title">Важные грамматические <em>нюансы</em></h3>
+        <p class="section-subtitle">Ключевые правила согласования артиклей, сокращения предлога «de» и выбора точного синонима.</p>
+      </div>
+
+      <div class="nuances-grid">
+        <article class="nuance-card is-accent">
+          <div class="nuance-kicker">Правило № 1 · Обязательное слияние</div>
+          <h4 class="nuance-title">Слияние <span class="code-pill">de + el = del</span> и <span class="code-pill">a + el = al</span></h4>
+          <p class="nuance-body">
+            Если после предлога <strong>de</strong> (или <strong>a</strong> в случае <span class="code-pill">junto a</span>) стоит определённый артикль мужского рода единственного числа <strong>el</strong>, они всегда сливаются в одно слово:
+          </p>
+          <ul class="nuance-list">
+            <li>Una mesa está delante <strong>del</strong> armario (вместо <del>de el armario</del>). — Стол стоит перед шкафом.</li>
+            <li>Los zapatos están debajo <strong>del</strong> armario. — Туфли лежат под шкафом.</li>
+            <li>Las sillas están a la derecha <strong>del</strong> sofá. — Стулья справа от дивана.</li>
+            <li>El parque está junto <strong>al</strong> museo (a + el = al). — Парк находится рядом с музеем.</li>
+            <li><strong>Исключения:</strong> с женским родом (<span class="code-pill">de la casa</span>), множественным числом (<span class="code-pill">de los árboles</span>) и местоимениями (<span class="code-pill">de él</span>, <span class="code-pill">de tu casa</span>) слияния нет.</li>
+          </ul>
+        </article>
+
+        <article class="nuance-card">
+          <div class="nuance-kicker">Правило № 2 · Структура фразы</div>
+          <h4 class="nuance-title">С существительным (<span class="code-pill">de</span>) и без него</h4>
+          <p class="nuance-body">
+            Большинство пространственных наречий требуют связки <strong>de</strong>, когда указывают на конкретный объект. Если после наречия существительного нет, <strong>de опускается</strong>:
+          </p>
+          <ul class="nuance-list">
+            <li><strong>С объектом:</strong> El teatro está a la izquierda <strong>de</strong> la cafetería. — Театр слева от кафе.</li>
+            <li><strong>Без объекта:</strong> El teatro está <strong>a la izquierda</strong>. — Театр слева.</li>
+            <li><strong>С объектом:</strong> Mi casa está cerca <strong>de</strong> la escuela. — Мой дом рядом со школой.</li>
+            <li><strong>Без объекта:</strong> Mi casa está <strong>cerca</strong>. / ¿Quién está <strong>fuera</strong>? — Мой дом рядом. / Кто снаружи?</li>
+            <li><strong>Особый случай <span class="code-pill">detrás de</span> vs <span class="code-pill">atrás</span>:</strong> «позади здания» — <span class="code-pill">detrás del edificio</span>; «осталось позади» — <span class="code-pill">ha quedado atrás</span>; «задняя комната» — <span class="code-pill">el cuarto de atrás</span>.</li>
+          </ul>
+        </article>
+
+        <article class="nuance-card">
+          <div class="nuance-kicker">Правило № 3 · Оттенки смысла</div>
+          <h4 class="nuance-title">Близость, поверхности и стороны</h4>
+          <p class="nuance-body">
+            В близких по переводу словах испанский язык чётко разграничивает контакт, дистанцию и взаимное расположение:
+          </p>
+          <ul class="nuance-list">
+            <li><strong>en vs sobre vs encima de:</strong> <span class="code-pill">en</span> — внутри или в широком пространстве (<em>en el armario, en la calle</em>); <span class="code-pill">sobre</span> — на горизонтальной поверхности (<em>sobre la mesa</em>) или полёт над чем-то; <span class="code-pill">encima de</span> — над (выше без контакта: <em>el espejo encima de la cama</em>).</li>
+            <li><strong>cerca de vs al lado de vs junto a:</strong> <span class="code-pill">cerca de</span> — в 5–10 минутах пешком (<em>cerca del parque</em>); <span class="code-pill">al lado de</span> — вплотную рядом (<em>Andrés está al lado de Lora</em>); <span class="code-pill">junto a</span> — непосредственно у/возле (единственный из тройки с предлогом <strong>a</strong>!).</li>
+            <li><strong>delante de vs enfrente de:</strong> <span class="code-pill">delante de</span> — прямо перед чем-то (<em>delante del televisor</em>); <span class="code-pill">enfrente de</span> — напротив, через улицу/площадь (<em>enfrente del museo</em>).</li>
+          </ul>
+        </article>
+
+        <article class="nuance-card">
+          <div class="nuance-kicker">Правило № 4 · Глаголы, артикли и castellano</div>
+          <h4 class="nuance-title">Глаголы <span class="code-pill">estar</span> / <span class="code-pill">hay</span> и испанская норма</h4>
+          <p class="nuance-body">
+            При описании местоположения важно учитывать выбор глагола, артикля и неизменяемость существительных:
+          </p>
+          <ul class="nuance-list">
+            <li><strong>Падеж не меняется:</strong> после всех предлогов существительное остаётся в начальной форме, окончания не меняются.</li>
+            <li><strong>Определённый vs неопределённый артикль:</strong> сообщая, где находится конкретный известный предмет с глаголом <strong>estar</strong>, обычно ставят определённый артикль (<em><strong>La</strong> mesa está en la cocina</em>), а вводя новый предмет через <strong>hay</strong> — неопределённый (<em>En la cocina hay <strong>una</strong> mesa</em>).</li>
+            <li><strong>Европейский испанский (Испания):</strong> в заданиях используются формы на <em>vosotros</em> (<em>coged, mirad, podéis, vuestra casa</em>), а также пиренейская лексика: <em>el coche</em> (машина) и <em>coger el metro</em> (сесть в метро).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      Учебный материал составлен на основе справочников и практических упражнений по испанскому языку iEspanol.ru и SpeakASAP (раздел «Предлоги и наречия места»).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. REFERENCE DATA (All 18 prepositions and adverbs)
+    // =========================================================================
+    const REFERENCE_ITEMS = [
+      {
+        term: `en`,
+        group: `no-de`,
+        categoryTag: `Без «de» · Простой предлог`,
+        translation: `в (внутри), на (улице, стене)`,
+        note: `Указывает на нахождение внутри или в пределах пространства. Предлог «de» не ставится.`,
+        examples: [
+          { es: `Estamos en la calle.`, ru: `Мы стоим на улице.` },
+          { es: `Los sombreros están en el armario.`, ru: `Шляпы лежат в шкафу.` }
+        ]
+      },
+      {
+        term: `sobre`,
+        group: `no-de`,
+        categoryTag: `Без «de» · Простой предлог`,
+        translation: `на (горизонтальной поверхности), над (в движении)`,
+        note: `Обозначает контакт с поверхностью сверху либо движение над ней.`,
+        examples: [
+          { es: `Coged una de las revistas que está sobre la mesa.`, ru: `Возьмите один из журналов, который лежит на столе.` },
+          { es: `¿Cómo te sientes volando sobre la tierra?`, ru: `Как ты себя чувствуешь, летя над землёй?` }
+        ]
+      },
+      {
+        term: `encima de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Вертикаль`,
+        translation: `над, сверху над`,
+        note: `Выше другого объекта (обычно без касания) или поверх чего-либо. С «el» даёт «encima del».`,
+        examples: [
+          { es: `El espejo está encima de la cama.`, ru: `Зеркало висит над кроватью.` },
+          { es: `Este castillo está construido encima de un volcán.`, ru: `Этот замок построен сверху вулкана.` }
+        ]
+      },
+      {
+        term: `debajo de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Вертикаль`,
+        translation: `под`,
+        note: `Расположение ниже объекта. Перед мужским родом «el» сливается в «debajo del».`,
+        examples: [
+          { es: `Un perro está debajo de la silla.`, ru: `Собака сидит под стулом.` },
+          { es: `Si no podéis encontrar las llaves, mirad debajo del escritorio.`, ru: `Если не можете найти ключи, посмотрите под письменным столом.` }
+        ]
+      },
+      {
+        term: `delante de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Фронт`,
+        translation: `перед, впереди`,
+        note: `Прямо перед объектом. Без существительного: «delante». С «el» даёт «delante del».`,
+        examples: [
+          { es: `¿Está la mesa delante de la ventana?`, ru: `Стол стоит перед окном?` },
+          { es: `Oye, ¿por qué siempre te pones delante del televisor?`, ru: `Послушай, почему ты всегда встаёшь перед телевизором?` }
+        ]
+      },
+      {
+        term: `detrás de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Тыл`,
+        translation: `сзади, позади, за`,
+        note: `Позади конкретного объекта. Не забывайте ударение над «á» и слияние «detrás del».`,
+        examples: [
+          { es: `El coche está detrás de la casa.`, ru: `Машина стоит позади дома.` },
+          { es: `La tienda está detrás del banco.`, ru: `Магазин находится позади банка.` }
+        ]
+      },
+      {
+        term: `cerca de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Дистанция`,
+        translation: `близко от, неподалёку от`,
+        note: `Умеренная близость (5–10 минут пешком). Без объекта: «cerca». С «el» даёт «cerca del».`,
+        examples: [
+          { es: `Nuestro hotel está cerca de Gran Vía.`, ru: `Наш отель находится близко от Гран-Виа.` },
+          { es: `Durante el último año vivimos bastante cerca del centro.`, ru: `В течение последнего года мы живём достаточно близко от центра.` }
+        ]
+      },
+      {
+        term: `al lado de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Дистанция`,
+        translation: `рядом с (вплотную)`,
+        note: `Непосредственная близость (в отличие от «cerca de»). С «el» даёт «al lado del».`,
+        examples: [
+          { es: `Andrés está al lado de Lora.`, ru: `Андрес сидит рядом с Лорой.` },
+          { es: `Siéntate al lado de la ventana, te sentirás mejor.`, ru: `Сядь рядом с окном, ты почувствуешь себя лучше.` }
+        ]
+      },
+      {
+        term: `lejos de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Дистанция`,
+        translation: `далеко от`,
+        note: `Большая дистанция. Без объекта: «lejos». С «el» даёт «lejos del».`,
+        examples: [
+          { es: `El teatro está lejos de tu casa, tienes que coger el metro.`, ru: `Театр далеко от твоего дома, тебе нужно сесть в метро.` },
+          { es: `El río está lejos del bosque.`, ru: `Река находится далеко от леса.` }
+        ]
+      },
+      {
+        term: `a la izquierda de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Стороны`,
+        translation: `слева от, налево от`,
+        note: `Без существительного предлог «de» убирается: «a la izquierda».`,
+        examples: [
+          { es: `El chico que está sentado a la izquierda de José es nuestro vecino.`, ru: `Мальчик, сидящий слева от Хосе, — наш сосед.` },
+          { es: `El teatro está a la izquierda.`, ru: `Театр находится слева.` }
+        ]
+      },
+      {
+        term: `a la derecha de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Стороны`,
+        translation: `справа от, направо от`,
+        note: `Без существительного — «a la derecha». С мужским родом «el» — «a la derecha del».`,
+        examples: [
+          { es: `La farmacia está a la derecha del supermercado.`, ru: `Аптека справа от супермаркета.` },
+          { es: `Gira a la derecha y allí está la tienda que buscas.`, ru: `Поверни направо, и там магазин, который ты ищешь.` }
+        ]
+      },
+      {
+        term: `enfrente de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Фронт`,
+        translation: `напротив`,
+        note: `Лицом к объекту, часто через улицу или площадь. С «el» даёт «enfrente del».`,
+        examples: [
+          { es: `El coche está enfrente de la iglesia.`, ru: `Машина стоит напротив церкви.` },
+          { es: `La librería está enfrente del museo.`, ru: `Книжный магазин стоит напротив музея.` }
+        ]
+      },
+      {
+        term: `alrededor de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Окружение`,
+        translation: `вокруг`,
+        note: `По кругу или со всех сторон вокруг объекта. С «el» даёт «alrededor del».`,
+        examples: [
+          { es: `José y María se han ido a navegar alrededor de la isla.`, ru: `Хосе и Мария поехали плавать вокруг острова.` },
+          { es: `Los árboles están alrededor de la casa.`, ru: `Деревья стоят вокруг дома.` }
+        ]
+      },
+      {
+        term: `fuera de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Граница`,
+        translation: `снаружи, вне, за пределами`,
+        note: `За границами объекта. Без существительного: «fuera». С «el» даёт «fuera del».`,
+        examples: [
+          { es: `Manuel tarda mucho en llegar al trabajo porque vive fuera de la ciudad.`, ru: `Мануэль долго добирается до работы, потому что живёт вне города.` },
+          { es: `¿Quién está fuera?`, ru: `Кто снаружи?` }
+        ]
+      },
+      {
+        term: `dentro de`,
+        group: `with-de`,
+        categoryTag: `С «de» · Граница`,
+        translation: `внутри`,
+        note: `Подчёркивает нахождение внутри границ. Без существительного: «dentro». С «el» даёт «dentro del».`,
+        examples: [
+          { es: `Los chicos están jugando dentro de la casa.`, ru: `Ребята играют внутри дома.` },
+          { es: `La cocina está dentro del restaurante.`, ru: `Кухня находится внутри ресторана.` }
+        ]
+      },
+      {
+        term: `entre`,
+        group: `no-de`,
+        categoryTag: `Без «de» · Простой предлог`,
+        translation: `между, среди`,
+        note: `Употребляется напрямую без «de», как с двумя объектами, так и с группой.`,
+        examples: [
+          { es: `Se siente más cómodo cuando está entre sus amigos.`, ru: `Он чувствует себя удобнее, когда находится среди друзей.` },
+          { es: `La mesita está entre el sofá y la lámpara.`, ru: `Столик стоит между диваном и лампой.` }
+        ]
+      },
+      {
+        term: `junto a`,
+        group: `no-de`,
+        categoryTag: `С «a» · Без «de»`,
+        translation: `рядом с, возле, у`,
+        note: `Всегда требует предлога «a» (никогда «de»!). С артиклем «el» сливается в «junto al».`,
+        examples: [
+          { es: `Mi habitación es la que está junto a la puerta.`, ru: `Моя комната — та, что рядом с дверью.` },
+          { es: `Siempre escoge el asiento junto a la ventana.`, ru: `Он всегда выбирает место рядом с окном.` }
+        ]
+      },
+      {
+        term: `atrás`,
+        group: `no-de`,
+        categoryTag: `Без «de» · Наречие`,
+        translation: `сзади, позади`,
+        note: `Самостоятельное наречие (без «de» после себя) или определение «de atrás». Не забудьте ударение «á».`,
+        examples: [
+          { es: `La reunión ha quedado atrás y podemos descansar.`, ru: `Совещание осталось позади, и мы можем отдохнуть.` },
+          { es: `María está en el cuarto de atrás.`, ru: `Мария находится в задней комнате.` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUIZ BANK (38 tasks covering all 18 prepositions/adverbs + rules)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topic: `Простой предлог`,
+        before: `Los sombreros están`,
+        after: `el armario.`,
+        ru: `Шляпы лежат в шкафу.`,
+        cue: `внутри замкнутого пространства`,
+        answer: `en`,
+        distractors: [`sobre`, `dentro`, `entre`],
+        hint: `Короткий предлог из 2 букв, без «de».`,
+        explain: `Предлог «en» обозначает нахождение внутри шкафа (en el armario) и не требует «de».`
+      },
+      {
+        id: 2,
+        topic: `Простой предлог`,
+        before: `Estamos`,
+        after: `la calle.`,
+        ru: `Мы стоим на улице.`,
+        cue: `устойчивое сочетание с «улицей»`,
+        answer: `en`,
+        distractors: [`sobre`, `encima de`, `fuera de`],
+        hint: `В испанском «на улице» — это «… la calle».`,
+        explain: `С существительным «la calle» используется предлог «en» (en la calle), а не «sobre».`
+      },
+      {
+        id: 3,
+        topic: `Простой предлог`,
+        before: `Coged una de las revistas que está`,
+        after: `la mesa.`,
+        ru: `Возьмите один из журналов, который лежит на столе.`,
+        cue: `на горизонтальной поверхности (без «de»)`,
+        answer: `sobre`,
+        distractors: [`encima`, `debajo de`, `dentro de`],
+        hint: `Предлог из 5 букв для горизонтальной поверхности.`,
+        explain: `Для обозначения предмета на горизонтальной поверхности (на столе) используется «sobre».`
+      },
+      {
+        id: 4,
+        topic: `Простой предлог`,
+        before: `¿Cómo te sientes volando`,
+        after: `la tierra?`,
+        ru: `Как ты себя чувствуешь, летя над землёй?`,
+        cue: `движение/полёт над поверхностью`,
+        answer: `sobre`,
+        distractors: [`debajo de`, `alrededor de`, `dentro de`],
+        hint: `Предлог из 5 букв (используется и при полёте над землёй).`,
+        explain: `При описании полёта над поверхностью употребляется предлог «sobre» (volando sobre la tierra).`
+      },
+      {
+        id: 5,
+        topic: `Предлог с «de»`,
+        before: `El espejo está`,
+        after: `la cama.`,
+        ru: `Зеркало висит над кроватью.`,
+        cue: `выше объекта, без касания`,
+        answer: `encima de`,
+        distractors: [`sobre`, `debajo de`, `delante de`],
+        hint: `Два слова: e_____ d_.`,
+        explain: `Когда один предмет находится выше другого (над кроватью), употребляется «encima de».`
+      },
+      {
+        id: 6,
+        topic: `Предлог с «de»`,
+        before: ``,
+        after: `la mesa hay un cuadro que me gusta mucho.`,
+        ru: `Над столом висит картина, которая мне очень нравится.`,
+        cue: `выше стола (в начале предложения)`,
+        answer: `Encima de`,
+        alternates: [`encima de`],
+        distractors: [`Debajo de`, `Al lado de`, `Detrás de`],
+        hint: `Два слова: e_____ d_ (начните с большой буквы).`,
+        explain: `«Encima de la mesa» — над столом; здесь оборот открывает предложение.`
+      },
+      {
+        id: 7,
+        topic: `Предлог с «de»`,
+        before: `¿Has buscado en la caja`,
+        after: `la cama?`,
+        ru: `Ты поискал в коробке под кроватью?`,
+        cue: `женский род: la cama`,
+        answer: `debajo de`,
+        distractors: [`encima de`, `sobre`, `detrás de`],
+        hint: `Два слова: d_____ d_.`,
+        explain: `«Под чем-либо» — «debajo de». Перед женским родом (la cama) слияния нет.`
+      },
+      {
+        id: 8,
+        topic: `Слияние de + el = del`,
+        before: `Si no podéis encontrar las llaves, mirad`,
+        after: `escritorio.`,
+        ru: `Если вы не можете найти ключи, посмотрите под письменным столом.`,
+        cue: `мужской род: el escritorio`,
+        answer: `debajo del`,
+        distractors: [`debajo de`, `encima del`, `delante del`],
+        hint: `d_____ d__ (учтите слияние de + el).`,
+        explain: `«Debajo de» + мужской род «el escritorio» обязательно сливаются в «debajo del».`
+      },
+      {
+        id: 9,
+        topic: `Предлог с «de»`,
+        before: `¿Está la mesa`,
+        after: `la ventana?`,
+        ru: `Стол стоит перед окном?`,
+        cue: `женский род: la ventana`,
+        answer: `delante de`,
+        distractors: [`detrás de`, `debajo de`, `alrededor de`],
+        hint: `Два слова: d______ d_.`,
+        explain: `«Перед чем-либо» переводится как «delante de».`
+      },
+      {
+        id: 10,
+        topic: `Слияние de + el = del`,
+        before: `Oye, ¿por qué siempre te pones`,
+        after: `televisor?`,
+        ru: `Послушай, почему ты всегда встаёшь перед телевизором?`,
+        cue: `мужской род: el televisor`,
+        answer: `delante del`,
+        distractors: [`delante de`, `detrás del`, `encima del`],
+        hint: `d______ d__ (слияние с «el televisor»).`,
+        explain: `Существительное «televisor» мужского рода (el televisor), поэтому «delante de + el» даёт «delante del».`
+      },
+      {
+        id: 11,
+        topic: `Предлог с «de»`,
+        before: `El coche está`,
+        after: `la casa.`,
+        ru: `Машина стоит позади дома.`,
+        cue: `не забудьте ударение над «á»`,
+        answer: `detrás de`,
+        distractors: [`delante de`, `fuera de`, `enfrente de`],
+        hint: `Два слова: d_____ d_ (с ударением á).`,
+        explain: `«Позади / за чем-либо» — «detrás de». Обратите внимание на графическое ударение над «á».`
+      },
+      {
+        id: 12,
+        topic: `Слияние de + el = del`,
+        before: `La tienda está`,
+        after: `banco.`,
+        ru: `Магазин находится позади банка.`,
+        cue: `мужской род: el banco (ударение á)`,
+        answer: `detrás del`,
+        distractors: [`detrás de`, `enfrente del`, `delante del`],
+        hint: `d_____ d__ (слияние + ударение á).`,
+        explain: `«Detrás de + el banco» сливается в «detrás del banco».`
+      },
+      {
+        id: 13,
+        topic: `Предлог с «de»`,
+        before: `Nuestro hotel está`,
+        after: `Gran Vía.`,
+        ru: `Наш отель находится близко от Гран-Виа.`,
+        cue: `неподалёку от (без артикля перед именем)`,
+        answer: `cerca de`,
+        distractors: [`lejos de`, `fuera de`, `debajo de`],
+        hint: `Два слова: c____ d_.`,
+        explain: `«Близко от» — «cerca de». Перед названием улицы Gran Vía артикль «el» здесь не ставится.`
+      },
+      {
+        id: 14,
+        topic: `Слияние de + el = del`,
+        before: `Durante el último año vivimos bastante`,
+        after: `centro.`,
+        ru: `В течение последнего года мы живём достаточно близко от центра.`,
+        cue: `мужской род: el centro`,
+        answer: `cerca del`,
+        distractors: [`cerca de`, `lejos del`, `dentro del`],
+        hint: `c____ d__ (слияние с «el centro»).`,
+        explain: `«Cerca de + el centro» обязательно образует форму «cerca del».`
+      },
+      {
+        id: 15,
+        topic: `Предлог с «de»`,
+        before: `Andrés está sentado`,
+        after: `Lora.`,
+        ru: `Андрес сидит рядом с Лорой.`,
+        cue: `вплотную рядом (конструкция с «lado»)`,
+        answer: `al lado de`,
+        distractors: [`cerca de`, `alrededor de`, `enfrente de`],
+        hint: `Три слова: a_ l___ d_.`,
+        explain: `Для непосредственной близости рядом с человеком используется «al lado de» (в отличие от «cerca de»).`
+      },
+      {
+        id: 16,
+        topic: `Предлог с «de»`,
+        before: `Siéntate`,
+        after: `la ventana, te sentirás mejor.`,
+        ru: `Сядь рядом с окном, ты почувствуешь себя лучше.`,
+        cue: `конструкция со словом «lado»`,
+        answer: `al lado de`,
+        alternates: [`junto a`],
+        distractors: [`cerca de`, `enfrente de`, `fuera de`],
+        hint: `Три слова: a_ l___ d_.`,
+        explain: `«Al lado de la ventana» — непосредственно рядом с окном.`
+      },
+      {
+        id: 17,
+        topic: `Предлог с «de»`,
+        before: `Barcelona está`,
+        after: `Moscú.`,
+        ru: `Барселона находится далеко от Москвы.`,
+        cue: `большое расстояние`,
+        answer: `lejos de`,
+        distractors: [`cerca de`, `dentro de`, `alrededor de`],
+        hint: `Два слова: l____ d_.`,
+        explain: `«Далеко от» — «lejos de». С названиями городов артикль не используется.`
+      },
+      {
+        id: 18,
+        topic: `Слияние de + el = del`,
+        before: `El río está`,
+        after: `bosque.`,
+        ru: `Река находится далеко от леса.`,
+        cue: `мужской род: el bosque`,
+        answer: `lejos del`,
+        distractors: [`lejos de`, `cerca del`, `fuera del`],
+        hint: `l____ d__ (слияние с «el bosque»).`,
+        explain: `«Lejos de + el bosque» даёт «lejos del bosque».`
+      },
+      {
+        id: 19,
+        topic: `Предлог с «de»`,
+        before: `El chico que está sentado`,
+        after: `José es nuestro vecino.`,
+        ru: `Мальчик, который сидит слева от Хосе, — наш сосед.`,
+        cue: `левая сторона от объекта`,
+        answer: `a la izquierda de`,
+        distractors: [`a la derecha de`, `detrás de`, `enfrente de`],
+        hint: `Четыре слова: a l_ i________ d_.`,
+        explain: `«Слева от кого-либо» — «a la izquierda de».`
+      },
+      {
+        id: 20,
+        topic: `Без существительного`,
+        before: `El teatro está`,
+        after: `.`,
+        ru: `Театр находится слева.`,
+        cue: `после наречия НЕТ существительного`,
+        answer: `a la izquierda`,
+        distractors: [`a la izquierda de`, `a la derecha de`, `a la derecha`],
+        hint: `Три слова: a l_ i________ (без «de»).`,
+        explain: `Если после наречия нет существительного, предлог «de» опускается: «a la izquierda».`
+      },
+      {
+        id: 21,
+        topic: `Слияние de + el = del`,
+        before: `La farmacia está`,
+        after: `supermercado.`,
+        ru: `Аптека находится справа от супермаркета.`,
+        cue: `мужской род: el supermercado`,
+        answer: `a la derecha del`,
+        distractors: [`a la derecha de`, `a la izquierda del`, `a la derecha`],
+        hint: `Четыре слова: a l_ d______ d__.`,
+        explain: `«A la derecha de + el supermercado» сливается в «a la derecha del supermercado».`
+      },
+      {
+        id: 22,
+        topic: `Без существительного`,
+        before: `Gira`,
+        after: `y allí está la tienda que buscas.`,
+        ru: `Поверни направо, и там находится магазин, который ты ищешь.`,
+        cue: `после наречия НЕТ существительного`,
+        answer: `a la derecha`,
+        distractors: [`a la derecha de`, `a la izquierda`, `a la derecha del`],
+        hint: `Три слова: a l_ d______ (без «de»).`,
+        explain: `Так как дополнения-существительного нет, «de» не ставится: «Gira a la derecha».`
+      },
+      {
+        id: 23,
+        topic: `Предлог с «de»`,
+        before: `El coche está`,
+        after: `la iglesia.`,
+        ru: `Машина стоит напротив церкви.`,
+        cue: `напротив (через дорогу/лицом к объекту)`,
+        answer: `enfrente de`,
+        distractors: [`detrás de`, `dentro de`, `debajo de`],
+        hint: `Два слова: e_______ d_.`,
+        explain: `«Напротив чего-либо» — «enfrente de».`
+      },
+      {
+        id: 24,
+        topic: `Слияние de + el = del`,
+        before: `La librería está`,
+        after: `museo.`,
+        ru: `Книжный магазин стоит напротив музея.`,
+        cue: `мужской род: el museo`,
+        answer: `enfrente del`,
+        distractors: [`enfrente de`, `detrás del`, `dentro del`],
+        hint: `e_______ d__ (слияние с «el museo»).`,
+        explain: `«Enfrente de + el museo» образует «enfrente del museo».`
+      },
+      {
+        id: 25,
+        topic: `Предлог с «de»`,
+        before: `José y María se han ido a navegar`,
+        after: `la isla.`,
+        ru: `Хосе и Мария отправились плавать вокруг острова.`,
+        cue: `со всех сторон вокруг`,
+        answer: `alrededor de`,
+        distractors: [`dentro de`, `fuera de`, `debajo de`],
+        hint: `Два слова: a________ d_.`,
+        explain: `«Вокруг чего-либо» переводится как «alrededor de».`
+      },
+      {
+        id: 26,
+        topic: `Предлог с «de»`,
+        before: `Los árboles están`,
+        after: `la casa.`,
+        ru: `Деревья стоят вокруг дома.`,
+        cue: `женский род: la casa`,
+        answer: `alrededor de`,
+        distractors: [`dentro de`, `encima de`, `debajo de`],
+        hint: `Два слова: a________ d_.`,
+        explain: `«Alrededor de la casa» — вокруг дома.`
+      },
+      {
+        id: 27,
+        topic: `Предлог с «de»`,
+        before: `Manuel tarda mucho en llegar al trabajo porque vive`,
+        after: `la ciudad.`,
+        ru: `Мануэль тратит много времени на дорогу на работу, потому что живёт за пределами (вне) города.`,
+        cue: `вне / снаружи`,
+        answer: `fuera de`,
+        distractors: [`dentro de`, `cerca de`, `en`],
+        hint: `Два слова: f____ d_.`,
+        explain: `«Вне / за пределами / снаружи» — «fuera de».`
+      },
+      {
+        id: 28,
+        topic: `Без существительного`,
+        before: `¿Quién está`,
+        after: `?`,
+        ru: `Кто снаружи?`,
+        cue: `без существительного`,
+        answer: `fuera`,
+        distractors: [`fuera de`, `dentro de`, `dentro`],
+        hint: `Одно слово: f____ (без «de»).`,
+        explain: `Когда после наречия нет существительного, предлог «de» опускается: «¿Quién está fuera?».`
+      },
+      {
+        id: 29,
+        topic: `Предлог с «de»`,
+        before: `Los chicos están jugando`,
+        after: `la casa.`,
+        ru: `Ребята играют внутри дома.`,
+        cue: `внутри границ объекта`,
+        answer: `dentro de`,
+        distractors: [`fuera de`, `detrás de`, `delante de`],
+        hint: `Два слова: d_____ d_.`,
+        explain: `«Внутри чего-либо» — «dentro de».`
+      },
+      {
+        id: 30,
+        topic: `Слияние de + el = del`,
+        before: `La cocina está`,
+        after: `restaurante.`,
+        ru: `Кухня находится внутри ресторана.`,
+        cue: `мужской род: el restaurante`,
+        answer: `dentro del`,
+        distractors: [`dentro de`, `fuera del`, `detrás del`],
+        hint: `d_____ d__ (слияние с «el restaurante»).`,
+        explain: `«Dentro de + el restaurante» сливается в «dentro del restaurante».`
+      },
+      {
+        id: 31,
+        topic: `Простой предлог`,
+        before: `Se siente más cómodo cuando está`,
+        after: `sus amigos.`,
+        ru: `Он чувствует себя удобнее, когда находится среди своих друзей.`,
+        cue: `среди / между (без «de»)`,
+        answer: `entre`,
+        distractors: [`entre de`, `alrededor de`, `delante de`],
+        hint: `Одно слово из 5 букв: e____.`,
+        explain: `Простой предлог «entre» (между, среди) никогда не сочетается с предлогом «de».`
+      },
+      {
+        id: 32,
+        topic: `Простой предлог`,
+        before: `La mesita está`,
+        after: `el sofá y la lámpara.`,
+        ru: `Столик стоит между диваном и лампой.`,
+        cue: `между двумя предметами`,
+        answer: `entre`,
+        distractors: [`junto a`, `al lado de`, `sobre`],
+        hint: `Одно слово: e____.`,
+        explain: `Положение между двумя объектами всегда передаётся через «entre» (без «de»).`
+      },
+      {
+        id: 33,
+        topic: `Предлог с «a»`,
+        before: `Mi habitación es la que está`,
+        after: `la puerta.`,
+        ru: `Моя комната — та, что находится рядом с дверью.`,
+        cue: `конструкция с предлогом «a»`,
+        answer: `junto a`,
+        distractors: [`junto de`, `lejos de`, `detrás de`],
+        hint: `Два слова: j____ a.`,
+        explain: `Предлог «junto a» всегда употребляется с предлогом «a» (никогда «junto de»!).`
+      },
+      {
+        id: 34,
+        topic: `Предлог с «a»`,
+        before: `Siempre escoge el asiento`,
+        after: `la ventana.`,
+        ru: `Он всегда выбирает место рядом с окном.`,
+        cue: `конструкция с «junto»`,
+        answer: `junto a`,
+        distractors: [`junto de`, `fuera de`, `encima de`],
+        hint: `Два слова: j____ a.`,
+        explain: `«Junto a la ventana» — у окна / рядом с окном.`
+      },
+      {
+        id: 35,
+        topic: `Наречие без «de»`,
+        before: `La reunión ha quedado`,
+        after: `y podemos descansar.`,
+        ru: `Совещание осталось позади, и мы можем отдохнуть.`,
+        cue: `без существительного (не забудьте ударение á)`,
+        answer: `atrás`,
+        distractors: [`detrás de`, `detrás`, `delante`],
+        hint: `Одно слово: a____ (с ударением á).`,
+        explain: `Наречие «atrás» (позади) употребляется самостоятельно без «de» и требует ударения над «á».`
+      },
+      {
+        id: 36,
+        topic: `Устойчивый оборот`,
+        before: `María está en el cuarto de`,
+        after: `.`,
+        ru: `Мария находится в задней комнате (в комнате сзади).`,
+        cue: `устойчивое выражение «el cuarto de …»`,
+        answer: `atrás`,
+        distractors: [`detrás`, `fuera`, `lejos`],
+        hint: `Одно слово: a____ (с ударением á).`,
+        explain: `В устойчивом сочетании «el cuarto de atrás» (задняя комната) после «de» стоит наречие «atrás».`
+      },
+      {
+        id: 37,
+        topic: `Без существительного`,
+        before: `Mi casa está`,
+        after: `.`,
+        ru: `Мой дом рядом (неподалёку).`,
+        cue: `без существительного (от «cerca de»)`,
+        answer: `cerca`,
+        distractors: [`cerca de`, `lejos de`, `cerca del`],
+        hint: `Одно слово: c____ (без «de»).`,
+        explain: `Если после наречия «cerca» нет существительного, предлог «de» опускается: «Mi casa está cerca».`
+      },
+      {
+        id: 38,
+        topic: `Слияние a + el = al`,
+        before: `El parque está`,
+        after: `museo.`,
+        ru: `Парк находится рядом с музеем.`,
+        cue: `конструкция с «junto» + мужской род «el museo»`,
+        answer: `junto al`,
+        distractors: [`junto a`, `junto de`, `junto del`],
+        hint: `j____ a_ (учтите слияние a + el = al).`,
+        explain: `Предлог «junto a» + артикль мужского рода «el» (el museo) сливаются в «junto al».`
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & HELPERS
+    // =========================================================================
+    const TOTAL_Q = QUIZ_QUESTIONS.length;
+
+    function createModeState() {
+      return {
+        currentPos: 0,
+        order: QUIZ_QUESTIONS.map((_, idx) => idx),
+        shuffled: false,
+        answers: {}, // { [questionId]: { selected, isCorrect, optionsOrder } }
+        streak: 0,
+        bestStreak: 0
+      };
+    }
+
+    const appState = {
+      mode: `mc`, // 'mc' | 'input'
+      mc: createModeState(),
+      input: createModeState(),
+      refFilter: `all`,
+      hideTranslations: false,
+      spatialTerm: `encima de`
+    };
+
+    let manualHintVisible = false;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function normalizeInput(str) {
+      return (str || ``).trim().replace(/\s+/g, ` `).toLowerCase();
+    }
+
+    function stripAccents(str) {
+      return str.normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function getCurrentModeObj() {
+      return appState.mode === `mc` ? appState.mc : appState.input;
+    }
+
+    function getCurrentQuestion() {
+      const modeObj = getCurrentModeObj();
+      const qIdx = modeObj.order[modeObj.currentPos];
+      return QUIZ_QUESTIONS[qIdx];
+    }
+
+    function ensureMcOptions(question, modeObj) {
+      const existing = modeObj.answers[question.id];
+      if (existing && Array.isArray(existing.optionsOrder) && existing.optionsOrder.length === 4) {
+        return existing.optionsOrder;
+      }
+      // Build 4 shuffled options lazily and store in answers slot or temp cache
+      if (!modeObj._optionCache) modeObj._optionCache = {};
+      if (!modeObj._optionCache[question.id]) {
+        const raw = [question.answer].concat(question.distractors);
+        modeObj._optionCache[question.id] = shuffleArray(raw);
+      }
+      return modeObj._optionCache[question.id];
+    }
+
+    // =========================================================================
+    // 4. STATE PERSISTENCE (Gemini Notebook Shim API)
+    // =========================================================================
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== `object`) return;
+        if (saved.mode === `mc` || saved.mode === `input`) appState.mode = saved.mode;
+        if (saved.mc && Array.isArray(saved.mc.order) && saved.mc.order.length === TOTAL_Q) {
+          appState.mc = Object.assign(createModeState(), saved.mc);
+        }
+        if (saved.input && Array.isArray(saved.input.order) && saved.input.order.length === TOTAL_Q) {
+          appState.input = Object.assign(createModeState(), saved.input);
+        }
+        if (typeof saved.hideTranslations === `boolean`) {
+          appState.hideTranslations = saved.hideTranslations;
+        }
+        if (typeof saved.refFilter === `string`) {
+          appState.refFilter = saved.refFilter;
+        }
+        if (typeof saved.spatialTerm === `string`) {
+          appState.spatialTerm = saved.spatialTerm;
+        }
+      } catch (err) {
+        // Safe fallback if host API is unavailable
+      }
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          mode: appState.mode,
+          mc: {
+            currentPos: appState.mc.currentPos,
+            order: appState.mc.order,
+            shuffled: appState.mc.shuffled,
+            answers: appState.mc.answers,
+            streak: appState.mc.streak,
+            bestStreak: appState.mc.bestStreak
+          },
+          input: {
+            currentPos: appState.input.currentPos,
+            order: appState.input.order,
+            shuffled: appState.input.shuffled,
+            answers: appState.input.answers,
+            streak: appState.input.streak,
+            bestStreak: appState.input.bestStreak
+          },
+          refFilter: appState.refFilter,
+          hideTranslations: appState.hideTranslations,
+          spatialTerm: appState.spatialTerm
+        });
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================================
+    // 5. TRAINER RENDERING & ACTIONS
+    // =========================================================================
+    function renderAll() {
+      renderToolbar();
+      renderStats();
+      renderQuestion();
+      renderProgressMap();
+      renderReferenceTable();
+      renderSpatialChips();
+      selectSpatialTerm(appState.spatialTerm, true);
+    }
+
+    function renderToolbar() {
+      const tabMc = document.getElementById(`tab-mc`);
+      const tabInput = document.getElementById(`tab-input`);
+      const mcBadge = document.getElementById(`mc-tab-badge`);
+      const inputBadge = document.getElementById(`input-tab-badge`);
+      const shuffleBtn = document.getElementById(`shuffle-btn`);
+      const resetBtn = document.getElementById(`reset-btn`);
+
+      const mcCount = Object.keys(appState.mc.answers).length;
+      const inputCount = Object.keys(appState.input.answers).length;
+      if (mcBadge) mcBadge.textContent = `${mcCount} / ${TOTAL_Q}`;
+      if (inputBadge) inputBadge.textContent = `${inputCount} / ${TOTAL_Q}`;
+
+      if (tabMc) {
+        tabMc.classList.toggle(`is-active`, appState.mode === `mc`);
+        tabMc.setAttribute(`aria-selected`, appState.mode === `mc` ? `true` : `false`);
+      }
+      if (tabInput) {
+        tabInput.classList.toggle(`is-active`, appState.mode === `input`);
+        tabInput.setAttribute(`aria-selected`, appState.mode === `input` ? `true` : `false`);
+      }
+
+      const modeObj = getCurrentModeObj();
+      if (shuffleBtn) {
+        shuffleBtn.classList.toggle(`is-toggled`, Boolean(modeObj.shuffled));
+        shuffleBtn.textContent = modeObj.shuffled ? `Порядок: случайный` : `Перемешать вопросы`;
+      }
+
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.classList.remove(`is-armed`);
+        resetBtn.textContent = `Пройти заново`;
+      }
+    }
+
+    function renderStats() {
+      const modeObj = getCurrentModeObj();
+      const entries = Object.values(modeObj.answers);
+      const answered = entries.length;
+      const correct = entries.filter(e => e.isCorrect).length;
+      const wrong = answered - correct;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      const statCorrect = document.getElementById(`stat-correct`);
+      const statCorrectSub = document.getElementById(`stat-correct-sub`);
+      const statAnswered = document.getElementById(`stat-answered`);
+      const statRemaining = document.getElementById(`stat-remaining`);
+      const statAccuracy = document.getElementById(`stat-accuracy`);
+      const statErrors = document.getElementById(`stat-errors`);
+      const statStreak = document.getElementById(`stat-streak`);
+      const statBest = document.getElementById(`stat-best-streak`);
+
+      if (statCorrect) statCorrect.textContent = `${correct}`;
+      if (statCorrectSub) statCorrectSub.textContent = appState.mode === `mc` ? `выбор ответа` : `ручной ввод`;
+      if (statAnswered) statAnswered.textContent = `${answered} / ${TOTAL_Q}`;
+      if (statRemaining) statRemaining.textContent = `осталось ${TOTAL_Q - answered}`;
+      if (statAccuracy) statAccuracy.textContent = `${accuracy}%`;
+      if (statErrors) statErrors.textContent = `ошибок: ${wrong}`;
+      if (statStreak) statStreak.textContent = `${modeObj.streak}`;
+      if (statBest) statBest.textContent = `рекорд: ${modeObj.bestStreak}`;
+
+      // Completion banner
+      const banner = document.getElementById(`completion-banner`);
+      const compTitle = document.getElementById(`completion-title`);
+      const compDesc = document.getElementById(`completion-desc`);
+      const compSwitch = document.getElementById(`completion-switch-btn`);
+
+      if (banner) {
+        if (answered === TOTAL_Q) {
+          banner.hidden = false;
+          if (compTitle) {
+            compTitle.textContent = appState.mode === `mc`
+              ? `Режим 1 (Выбор ответа) завершён!`
+              : `Режим 2 (Ручной ввод) завершён!`;
+          }
+          if (compDesc) {
+            compDesc.textContent = `Ваш результат: ${correct} из ${TOTAL_Q} (${accuracy}%). ${wrong > 0 ? `Можете просмотреть задания с ошибками на карте ниже или пройти заново.` : `Безупречный результат!`}`;
+          }
+          if (compSwitch) {
+            compSwitch.textContent = appState.mode === `mc`
+              ? `Перейти к Режиму 2 (Ввод вручную)`
+              : `Перейти к Режиму 1 (Выбор ответа)`;
+          }
+        } else {
+          banner.hidden = true;
+        }
+      }
+    }
+
+    function renderQuestion() {
+      const modeObj = getCurrentModeObj();
+      const q = getCurrentQuestion();
+      const record = modeObj.answers[q.id];
+
+      const idxLabel = document.getElementById(`q-index-label`);
+      const topicLabel = document.getElementById(`q-topic-label`);
+      const sentenceEl = document.getElementById(`q-sentence`);
+      const ruEl = document.getElementById(`q-ru-prompt`);
+      const mcArea = document.getElementById(`mode-mc-area`);
+      const inputArea = document.getElementById(`mode-input-area`);
+      const prevBtn = document.getElementById(`prev-btn`);
+      const nextBtn = document.getElementById(`next-btn`);
+
+      if (idxLabel) idxLabel.textContent = `Задание ${modeObj.currentPos + 1} из ${TOTAL_Q}`;
+      if (topicLabel) topicLabel.textContent = q.topic;
+
+      if (sentenceEl) {
+        sentenceEl.textContent = ``;
+        if (q.before) {
+          sentenceEl.appendChild(document.createTextNode(q.before + ` `));
+        }
+        const slot = document.createElement(`span`);
+        slot.className = `blank-slot`;
+        if (record) {
+          slot.textContent = q.answer;
+          slot.classList.add(record.isCorrect ? `is-correct` : `is-wrong`);
+        } else {
+          slot.textContent = `_______`;
+        }
+        sentenceEl.appendChild(slot);
+        if (q.after) {
+          const prefixSpace = q.after === `.` || q.after === `?` ? `` : ` `;
+          sentenceEl.appendChild(document.createTextNode(prefixSpace + q.after));
+        }
+      }
+
+      if (ruEl) {
+        ruEl.textContent = ``;
+        ruEl.appendChild(document.createTextNode(q.ru));
+        if (q.cue) {
+          const cueSpan = document.createElement(`span`);
+          cueSpan.className = `cue-tag`;
+          cueSpan.textContent = q.cue;
+          ruEl.appendChild(cueSpan);
+        }
+      }
+
+      if (appState.mode === `mc`) {
+        if (mcArea) mcArea.hidden = false;
+        if (inputArea) inputArea.hidden = true;
+        renderMcOptions(q, modeObj, record);
+      } else {
+        if (mcArea) mcArea.hidden = true;
+        if (inputArea) inputArea.hidden = false;
+        renderManualArea(q, record);
+      }
+
+      renderFeedback(q, record);
+
+      if (prevBtn) prevBtn.disabled = modeObj.currentPos === 0;
+      if (nextBtn) nextBtn.disabled = modeObj.currentPos === TOTAL_Q - 1;
+    }
+
+    function renderMcOptions(q, modeObj, record) {
+      const grid = document.getElementById(`mc-options-grid`);
+      if (!grid) return;
+
+      const options = ensureMcOptions(q, modeObj);
+      grid.textContent = ``;
+
+      options.forEach((optText, i) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `option-btn`;
+
+        const textSpan = document.createElement(`span`);
+        textSpan.textContent = optText;
+
+        const keySpan = document.createElement(`span`);
+        keySpan.className = `option-key`;
+        keySpan.textContent = `${i + 1}`;
+
+        btn.appendChild(textSpan);
+        btn.appendChild(keySpan);
+
+        if (record) {
+          btn.disabled = true;
+          if (optText === q.answer) {
+            btn.classList.add(`is-correct`);
+          } else if (optText === record.selected && !record.isCorrect) {
+            btn.classList.add(`is-wrong`);
+          }
+        } else {
+          btn.onclick = function() {
+            handleMcSelect(optText, options);
+          };
+        }
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderManualArea(q, record) {
+      const inputEl = document.getElementById(`manual-input`);
+      const submitBtn = document.getElementById(`manual-submit-btn`);
+      const hintBtn = document.getElementById(`manual-hint-btn`);
+      const hintBox = document.getElementById(`manual-hint-box`);
+
+      manualHintVisible = false;
+      if (hintBox) {
+        hintBox.hidden = true;
+        hintBox.textContent = q.hint;
+      }
+
+      if (inputEl) {
+        inputEl.classList.remove(`is-correct`, `is-wrong`);
+        if (record) {
+          inputEl.value = record.selected;
+          inputEl.disabled = true;
+          inputEl.classList.add(record.isCorrect ? `is-correct` : `is-wrong`);
+        } else {
+          inputEl.value = ``;
+          inputEl.disabled = false;
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = Boolean(record);
+      }
+      if (hintBtn) {
+        hintBtn.disabled = Boolean(record);
+      }
+    }
+
+    function renderFeedback(q, record) {
+      const box = document.getElementById(`feedback-box`);
+      const titleEl = document.getElementById(`feedback-title`);
+      const sentEl = document.getElementById(`feedback-sentence`);
+      const expEl = document.getElementById(`feedback-explain`);
+      if (!box) return;
+
+      if (!record) {
+        box.hidden = true;
+        box.classList.remove(`is-correct`, `is-wrong`);
+        return;
+      }
+
+      box.hidden = false;
+      box.classList.toggle(`is-correct`, record.isCorrect);
+      box.classList.toggle(`is-wrong`, !record.isCorrect);
+
+      if (titleEl) {
+        if (record.isCorrect) {
+          titleEl.textContent = `✓ Верно!`;
+        } else if (record.accentOnly) {
+          titleEl.textContent = `✕ Почти верно — проверьте ударение (tilde): правильный ответ «${q.answer}»`;
+        } else {
+          titleEl.textContent = `✕ Не совсем верно. Правильный ответ: «${q.answer}»`;
+        }
+      }
+
+      const fullEs = `${q.before ? q.before + ` ` : ``}${q.answer}${q.after === `.` || q.after === `?` ? q.after : ` ` + q.after}`;
+      if (sentEl) sentEl.textContent = fullEs;
+      if (expEl) expEl.textContent = q.explain;
+    }
+
+    function renderProgressMap() {
+      const modeObj = getCurrentModeObj();
+      const grid = document.getElementById(`dots-grid`);
+      const fill = document.getElementById(`progress-fill`);
+
+      const answeredCount = Object.keys(modeObj.answers).length;
+      if (fill) {
+        fill.style.width = `${Math.round((answeredCount / TOTAL_Q) * 100)}%`;
+      }
+
+      if (!grid) return;
+      grid.textContent = ``;
+
+      modeObj.order.forEach((qIdx, pos) => {
+        const q = QUIZ_QUESTIONS[qIdx];
+        const rec = modeObj.answers[q.id];
+        const dot = document.createElement(`button`);
+        dot.type = `button`;
+        dot.className = `q-dot`;
+        dot.textContent = `${pos + 1}`;
+        dot.setAttribute(`aria-label`, `Перейти к заданию ${pos + 1}`);
+
+        if (pos === modeObj.currentPos) dot.classList.add(`is-current`);
+        if (rec) {
+          dot.classList.add(rec.isCorrect ? `is-correct` : `is-wrong`);
+        }
+
+        dot.onclick = function() {
+          modeObj.currentPos = pos;
+          renderQuestion();
+          renderProgressMap();
+          saveAppState();
+        };
+
+        grid.appendChild(dot);
+      });
+    }
+
+    // =========================================================================
+    // 6. TRAINER HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function switchMode(newMode) {
+      if (newMode !== `mc` && newMode !== `input`) return;
+      appState.mode = newMode;
+      renderToolbar();
+      renderStats();
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+    }
+
+    function switchToOtherMode() {
+      switchMode(appState.mode === `mc` ? `input` : `mc`);
+    }
+
+    function handleMcSelect(selectedOption, optionsOrder) {
+      const modeObj = appState.mc;
+      const q = getCurrentQuestion();
+      if (modeObj.answers[q.id]) return;
+
+      const isCorrect = selectedOption === q.answer;
+      modeObj.answers[q.id] = {
+        selected: selectedOption,
+        isCorrect: isCorrect,
+        optionsOrder: optionsOrder
+      };
+
+      if (isCorrect) {
+        modeObj.streak += 1;
+        if (modeObj.streak > modeObj.bestStreak) modeObj.bestStreak = modeObj.streak;
+      } else {
+        modeObj.streak = 0;
+      }
+
+      renderToolbar();
+      renderStats();
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+    }
+
+    function submitManualAnswer(event) {
+      if (event) event.preventDefault();
+      const modeObj = appState.input;
+      const q = getCurrentQuestion();
+      const inputEl = document.getElementById(`manual-input`);
+      if (!inputEl) return;
+
+      // If already answered, pressing Enter moves to next question
+      if (modeObj.answers[q.id]) {
+        goRelative(1);
+        return;
+      }
+
+      const rawVal = inputEl.value;
+      const normUser = normalizeInput(rawVal);
+      if (!normUser) {
+        inputEl.focus();
+        return;
+      }
+
+      const accepted = [q.answer].concat(q.alternates || []).map(normalizeInput);
+      const isCorrect = accepted.includes(normUser);
+      const accentOnly = !isCorrect && accepted.some(ans => stripAccents(ans) === stripAccents(normUser));
+
+      modeObj.answers[q.id] = {
+        selected: rawVal.trim().replace(/\s+/g, ` `),
+        isCorrect: isCorrect,
+        accentOnly: accentOnly
+      };
+
+      if (isCorrect) {
+        modeObj.streak += 1;
+        if (modeObj.streak > modeObj.bestStreak) modeObj.bestStreak = modeObj.streak;
+      } else {
+        modeObj.streak = 0;
+      }
+
+      renderToolbar();
+      renderStats();
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+    }
+
+    function insertAccentChar(ch) {
+      const inputEl = document.getElementById(`manual-input`);
+      if (!inputEl || inputEl.disabled) return;
+      const start = inputEl.selectionStart || inputEl.value.length;
+      const end = inputEl.selectionEnd || inputEl.value.length;
+      inputEl.value = inputEl.value.slice(0, start) + ch + inputEl.value.slice(end);
+      inputEl.focus();
+      const nextPos = start + ch.length;
+      inputEl.setSelectionRange(nextPos, nextPos);
+    }
+
+    function toggleManualHint() {
+      const hintBox = document.getElementById(`manual-hint-box`);
+      if (!hintBox) return;
+      manualHintVisible = !manualHintVisible;
+      hintBox.hidden = !manualHintVisible;
+    }
+
+    function goRelative(delta) {
+      const modeObj = getCurrentModeObj();
+      const nextPos = modeObj.currentPos + delta;
+      if (nextPos < 0 || nextPos >= TOTAL_Q) return;
+      modeObj.currentPos = nextPos;
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+      if (appState.mode === `input`) {
+        const inputEl = document.getElementById(`manual-input`);
+        if (inputEl && !inputEl.disabled) inputEl.focus();
+      }
+    }
+
+    function goNextUnanswered() {
+      const modeObj = getCurrentModeObj();
+      for (let offset = 1; offset <= TOTAL_Q; offset++) {
+        const pos = (modeObj.currentPos + offset) % TOTAL_Q;
+        const q = QUIZ_QUESTIONS[modeObj.order[pos]];
+        if (!modeObj.answers[q.id]) {
+          modeObj.currentPos = pos;
+          renderQuestion();
+          renderProgressMap();
+          saveAppState();
+          return;
+        }
+      }
+    }
+
+    function toggleShuffleQuestions() {
+      const modeObj = getCurrentModeObj();
+      const currentQId = getCurrentQuestion().id;
+      if (!modeObj.shuffled) {
+        modeObj.order = shuffleArray(QUIZ_QUESTIONS.map((_, idx) => idx));
+        modeObj.shuffled = true;
+      } else {
+        modeObj.order = QUIZ_QUESTIONS.map((_, idx) => idx);
+        modeObj.shuffled = false;
+      }
+      // Keep user on the same question if possible, or reset to 0
+      const newPos = modeObj.order.findIndex(idx => QUIZ_QUESTIONS[idx].id === currentQId);
+      modeObj.currentPos = newPos >= 0 ? newPos : 0;
+      renderToolbar();
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+    }
+
+    function handleResetClick(btn) {
+      const modeObj = getCurrentModeObj();
+      const hasProgress = Object.keys(modeObj.answers).length > 0;
+      if (hasProgress && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `Точно сбросить?`;
+        return;
+      }
+      resetCurrentModeImmediate();
+    }
+
+    function resetCurrentModeImmediate() {
+      const prevShuffled = getCurrentModeObj().shuffled;
+      const fresh = createModeState();
+      if (prevShuffled) {
+        fresh.order = shuffleArray(QUIZ_QUESTIONS.map((_, idx) => idx));
+        fresh.shuffled = true;
+      }
+      if (appState.mode === `mc`) {
+        appState.mc = fresh;
+      } else {
+        appState.input = fresh;
+      }
+      renderToolbar();
+      renderStats();
+      renderQuestion();
+      renderProgressMap();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 7. SPATIAL DIAGRAM & REFERENCE RENDERING
+    // =========================================================================
+    const SPATIAL_TERMS = [
+      `encima de`, `sobre`, `debajo de`, `a la izquierda de`, `a la derecha de`,
+      `dentro de`, `fuera de`, `alrededor de`, `junto a`, `entre`, `lejos de`
+    ];
+
+    function renderSpatialChips() {
+      const container = document.getElementById(`spatial-chips`);
+      if (!container) return;
+      container.textContent = ``;
+      SPATIAL_TERMS.forEach(term => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `spatial-chip`;
+        btn.textContent = term;
+        if (term === appState.spatialTerm) btn.classList.add(`is-selected`);
+        btn.onclick = function() {
+          selectSpatialTerm(term);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function selectSpatialTerm(term, skipSave) {
+      const item = REFERENCE_ITEMS.find(it => it.term === term);
+      if (!item) return;
+      appState.spatialTerm = term;
+
+      // Update SVG hotspots
+      const hotspots = document.querySelectorAll(`.hotspot-group`);
+      hotspots.forEach(g => {
+        g.classList.toggle(`is-selected`, g.getAttribute(`data-term`) === term);
+      });
+
+      // Update chip buttons
+      const chips = document.querySelectorAll(`.spatial-chip`);
+      chips.forEach(ch => {
+        ch.classList.toggle(`is-selected`, ch.textContent === term);
+      });
+
+      const termEl = document.getElementById(`spatial-term`);
+      const transEl = document.getElementById(`spatial-trans`);
+      const esEl = document.getElementById(`spatial-es`);
+      const ruEl = document.getElementById(`spatial-ru`);
+
+      if (termEl) termEl.textContent = item.term;
+      if (transEl) transEl.textContent = item.translation;
+      if (esEl) esEl.textContent = item.examples[0].es;
+      if (ruEl) ruEl.textContent = item.examples[0].ru;
+
+      if (!skipSave) saveAppState();
+    }
+
+    function handleSvgKey(event, term) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectSpatialTerm(term);
+      }
+    }
+
+    function filterReference(filterKey, btnEl) {
+      appState.refFilter = filterKey;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(p => {
+        p.classList.toggle(`is-active`, p.getAttribute(`data-filter`) === filterKey);
+      });
+      renderReferenceTable();
+      saveAppState();
+    }
+
+    function toggleReferenceTranslations() {
+      appState.hideTranslations = !appState.hideTranslations;
+      const wrap = document.getElementById(`ref-table-wrap`);
+      const btn = document.getElementById(`toggle-trans-btn`);
+      if (wrap) wrap.classList.toggle(`is-hidden-trans`, appState.hideTranslations);
+      if (btn) {
+        btn.classList.toggle(`is-toggled`, appState.hideTranslations);
+        btn.textContent = appState.hideTranslations ? `Показать переводы примеров` : `Скрыть переводы примеров`;
+      }
+      saveAppState();
+    }
+
+    function renderReferenceTable() {
+      const tbody = document.getElementById(`ref-tbody`);
+      const wrap = document.getElementById(`ref-table-wrap`);
+      const toggleBtn = document.getElementById(`toggle-trans-btn`);
+      if (!tbody) return;
+
+      if (wrap) wrap.classList.toggle(`is-hidden-trans`, appState.hideTranslations);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle(`is-toggled`, appState.hideTranslations);
+        toggleBtn.textContent = appState.hideTranslations ? `Показать переводы примеров` : `Скрыть переводы примеров`;
+      }
+
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(p => {
+        p.classList.toggle(`is-active`, p.getAttribute(`data-filter`) === appState.refFilter);
+      });
+
+      const distanceTerms = [`cerca de`, `al lado de`, `lejos de`, `a la izquierda de`, `a la derecha de`, `junto a`];
+      const filtered = REFERENCE_ITEMS.filter(item => {
+        if (appState.refFilter === `with-de`) return item.group === `with-de`;
+        if (appState.refFilter === `no-de`) return item.group === `no-de`;
+        if (appState.refFilter === `distance`) return distanceTerms.includes(item.term);
+        return true;
+      });
+
+      tbody.textContent = ``;
+      filtered.forEach(item => {
+        const tr = document.createElement(`tr`);
+
+        const tdTerm = document.createElement(`td`);
+        const spanTerm = document.createElement(`span`);
+        spanTerm.className = `ref-term`;
+        spanTerm.textContent = item.term;
+        const spanTag = document.createElement(`span`);
+        spanTag.className = `ref-tag`;
+        spanTag.textContent = item.categoryTag;
+        tdTerm.appendChild(spanTerm);
+        tdTerm.appendChild(spanTag);
+
+        const tdTrans = document.createElement(`td`);
+        const divTrans = document.createElement(`div`);
+        divTrans.className = `ref-translation`;
+        divTrans.textContent = item.translation;
+        const divNote = document.createElement(`div`);
+        divNote.className = `ref-note`;
+        divNote.textContent = item.note;
+        tdTrans.appendChild(divTrans);
+        tdTrans.appendChild(divNote);
+
+        const tdEx = document.createElement(`td`);
+        const ul = document.createElement(`ul`);
+        ul.className = `example-list`;
+        item.examples.forEach(ex => {
+          const li = document.createElement(`li`);
+          const spanEs = document.createElement(`span`);
+          spanEs.className = `example-es`;
+          spanEs.textContent = ex.es;
+          const spanRu = document.createElement(`span`);
+          spanRu.className = `example-ru`;
+          spanRu.textContent = ex.ru;
+          li.appendChild(spanEs);
+          li.appendChild(spanRu);
+          ul.appendChild(li);
+        });
+        tdEx.appendChild(ul);
+
+        tr.appendChild(tdTerm);
+        tr.appendChild(tdTrans);
+        tr.appendChild(tdEx);
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // 8. KEYBOARD SHORTCUTS FOR MODE 1 (Keys 1-4 & ArrowLeft / ArrowRight)
+    // =========================================================================
+    document.addEventListener(`keydown`, function(e) {
+      if (e.target && (e.target.tagName === `INPUT` || e.target.tagName === `TEXTAREA`)) {
+        return;
+      }
+      if (appState.mode === `mc` && [`1`, `2`, `3`, `4`].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const buttons = document.querySelectorAll(`#mc-options-grid .option-btn`);
+        if (buttons[idx] && !buttons[idx].disabled) {
+          buttons[idx].click();
+        }
+      } else if (e.key === `ArrowRight`) {
+        goRelative(1);
+      } else if (e.key === `ArrowLeft`) {
+        goRelative(-1);
+      }
+    });
+
+    // =========================================================================
+    // 9. BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      await loadSavedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
