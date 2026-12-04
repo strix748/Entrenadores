@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Метатеги для корректной кодировки и адаптивности на мобильных устройствах -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Испанские предлоги места — Каталог материалов</title>
+  
+  <!-- Подключение шрифтов (Cormorant Garamond и Manrope) из единого стилистического шаблона -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ГЛОБАЛЬНЫЕ ЦВЕТОВЫЕ И СТИЛЕВЫЕ ПЕРЕМЕННЫЕ (Тема Terracotta)
+       ========================================================================== */
+    :root {
+      /* Палитра поверхностей и фона */
+      --background: #f9f3eb;
+      --surface-card: #fcf8f2;
+      --surface-container: #ede0d0;
+      --surface-container-low: #f3e9dc;
+      
+      /* Текст и контраст */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+      
+      /* Границы */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      
+      /* Акцентные цвета */
+      --primary: #b84a24;
+      --primary-hover: #9f3d1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      
+      /* Шрифты */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', sans-serif;
+      
+      /* Закругления и тени */
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-hover: 0 8px 24px rgb(38 27 21 / 0.08);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+    }
+
+    /* ==========================================================================
+       БАЗОВЫЙ СБРОС И ТИПОГРАФИКА
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    /* Главный контейнер страницы */
+    .page-container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       ШАПКА СТРАНИЦЫ (HERO BLOCK)
+       ========================================================================== */
+    header {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--on-surface-variant);
+      font-size: 1.05rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Разделительная декоративная линия */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      color: var(--secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* ==========================================================================
+       СПИСОК ССЫЛОК И КАРТОЧЕК
+       ========================================================================== */
+    .links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Элемент списка / Карточка ссылки */
+    .link-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .link-anchor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .link-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .link-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .link-card:hover .link-title {
+      color: var(--primary);
+    }
+
+    .link-description {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Бейджи и метки типа файла/раздела */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-primary {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .badge-secondary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Иконка стрелочки справа */
+    .link-arrow {
+      font-size: 1.25rem;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       ПОДВАЛ СТРАНИЦЫ (FOOTER)
+       ========================================================================== */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--outline-variant);
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- ===================================================================
+         ШАПКА: Заголовок и подзаголовок каталога
+         =================================================================== -->
+    <header>
+      <div class="kicker">Учебный каталог</div>
+      <h1>Испанские предлоги <em>места</em></h1>
+      <p class="subtitle">Интерактивные тренажёры, справочные материалы и грамматические упражнения</p>
+    </header>
+
+    <!-- Декоративный разделитель -->
+    <div class="ornament-divider">
+      <span>◆ Список доступных материалов ◆</span>
+    </div>
+
+    <!-- ===================================================================
+         ОСНОВНОЙ БЛОК: Список ссылок на страницы и тренажёры
+         =================================================================== -->
+    <main>
+      <ul class="links-list">
+
+        <!-- 
+          =================================================================
+          ЭЛЕМЕНТ 1: Ссылка на первый файл (Predlogi_0001.html)
+          =================================================================
+        -->
+        <li class="link-card">
+          <a href="Predlogi_0001.html" class="link-anchor">
+            <div class="link-content">
+              <div class="link-title">
+                <span>01. Интерактивный тренажёр предлогов</span>
+                <span class="badge badge-primary">Тренажёр</span>
+              </div>
+              <p class="link-description">
+                38 практических заданий, выбор ответа, ручной ввод и наглядная схема 18 предлогов места.
+              </p>
+            </div>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 
+          =================================================================
+          ИНСТРУКЦИЯ ПО ДОБАВЛЕНИЮ НОВЫХ ССЫЛОК:
+          Чтобы добавить новую страницу в список, просто скопируйте 
+          блок <li>...</li> ниже, измените href="имя_файла.html", заголовок 
+          и описание.
+          =================================================================
+        -->
+
+        <!-- 
+          ЭЛЕМЕНТ 2 (Шаблон для будущего файла):
+        -->
+        <li class="link-card">
+          <a href="Predlogi_0002.html" class="link-anchor">
+            <div class="link-content">
+              <div class="link-title">
+                <span>02. Упражнения на слияние предлогов (del / al)</span>
+                <span class="badge badge-secondary">Упражнения</span>
+              </div>
+              <p class="link-description">
+                Практика правил слияния предлогов de + el = del и a + el = al на примерах.
+              </p>
+            </div>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 
+          ЭЛЕМЕНТ 3 (Шаблон для будущего файла):
+        -->
+        <li class="link-card">
+          <a href="Predlogi_0003.html" class="link-anchor">
+            <div class="link-content">
+              <div class="link-title">
+                <span>03. Итоговый тест по предлогам места</span>
+                <span class="badge badge-primary">Тест</span>
+              </div>
+              <p class="link-description">
+                Контрольное тестирование для проверки усвоения всех 18 пространственных предлогов.
+              </p>
+            </div>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 
+          [СЮДА МОЖНО ВСТАВЛЯТЬ НОВЫЕ БЛОКИ <li> ДЛЯ ДРУГИХ ФАЙЛОВ]
+        -->
+
+      </ul>
+    </main>
+
+    <!-- ===================================================================
+         ПОДВАЛ: Информационный блок
+         =================================================================== -->
+    <footer>
+      <p>© Курс испанского языка — Раздел «Предлоги и наречия места»</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
